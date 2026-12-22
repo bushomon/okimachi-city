@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>沖待市公式ホームページ</title>
+<meta name="description" content="沖待市役所の公式ホームページです。くらしの案内、市政情報、観光・文化などの情報を掲載しています。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --main:#1B4F72; --main-dark:#123A55; --accent:#B5402A; --link:#0B57A4;
+  --alert:#C00000; --text:#222222; --sub:#555555; --line:#D9DEE3; --bg:#F2F5F7;
+  --white:#ffffff; --pale:#EAF1F6; --pale2:#F7FAFC; --warn-bg:#FFF8E1;
+  --fs:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+body{
+  margin:0; background:var(--white); color:var(--text);
+  font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  font-size:var(--fs); line-height:1.7; -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+body.wide-line{line-height:2}
+body.contrast{--text:#000; --sub:#222; --line:#8a97a3; --bg:#fff; --pale:#e8e8e8; --pale2:#f4f4f4; --link:#003d75; --main:#0d3249}
+h1{font-size:40px; line-height:1.35; margin:0}
+h2{font-size:32px; line-height:1.4; margin:0}
+h3{font-size:20px; line-height:1.5; margin:0}
+@media (max-width:720px){ h1{font-size:32px} h2{font-size:24px} h3{font-size:18px} }
+a{color:var(--link); text-underline-offset:2px}
+a:hover{color:var(--accent)}
+button{font:inherit; cursor:pointer; min-height:2.75rem}
+img{max-width:100%; display:block; filter:saturate(.9) contrast(.95)}
+.wrap{max-width:1200px; margin:0 auto; padding:0 20px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+/* 架空表示の帯 */
+.fiction-band{background:#333; color:#fff; font-size:13px; min-height:32px; display:flex; align-items:center}
+.fiction-band .wrap{display:flex; flex-wrap:wrap; gap:2px 16px; padding-top:4px; padding-bottom:4px}
+.fiction-band b{font-weight:700}
+
+/* ヘッダー */
+.sitehead{background:var(--white); border-bottom:1px solid var(--line)}
+.sitehead .wrap{display:flex; align-items:center; gap:20px; padding-top:14px; padding-bottom:14px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text)}
+.brand:hover{color:var(--text)}
+.crest{width:52px; height:52px; border:2px solid var(--main); border-radius:50%; display:grid; place-items:center; flex:0 0 auto}
+.crest svg{width:36px; height:36px}
+.cityname{font-size:30px; font-weight:700; letter-spacing:.12em; line-height:1.2}
+.cityname small{display:block; font-size:11px; letter-spacing:.28em; color:var(--sub); font-weight:400}
+.catch{font-size:14px; color:var(--sub); border-left:1px solid var(--line); padding-left:16px; line-height:1.6}
+.head-tools{margin-left:auto; display:flex; align-items:stretch; gap:8px; flex-wrap:wrap}
+.tool-btn{background:var(--white); border:1px solid var(--line); border-radius:4px; color:var(--text); font-size:14px; padding:6px 14px; display:inline-flex; align-items:center; gap:6px; text-decoration:none}
+.tool-btn:hover{border-color:var(--main); color:var(--main)}
+.tool-btn.emergency{background:#EAF1F6; border-color:#B9CFE0; color:var(--main); font-weight:700}
+.tool-btn.searchbtn{background:var(--main); border-color:var(--main); color:#fff; font-weight:700}
+.tool-btn.searchbtn:hover{background:var(--main-dark); color:#fff}
+@media (max-width:720px){ .catch{display:none} .cityname{font-size:24px} .head-tools{margin-left:0} }
+
+/* 閲覧支援・言語パネル */
+.support-panel{background:var(--pale2); border-bottom:1px solid var(--line)}
+.support-panel .wrap{padding-top:16px; padding-bottom:16px; display:flex; flex-wrap:wrap; gap:16px 40px; align-items:center}
+.support-panel .grp{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.support-panel .lbl{font-weight:700; font-size:14px}
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:4px; overflow:hidden}
+.seg button{background:#fff; border:none; border-right:1px solid var(--line); padding:6px 16px; font-size:14px; min-height:2.5rem}
+.seg button:last-child{border-right:none}
+.seg button[aria-pressed="true"]{background:var(--main); color:#fff; font-weight:700}
+.support-panel p{margin:0; font-size:14px; color:var(--sub)}
+[hidden]{display:none!important}
+
+/* グローバルナビ */
+nav.gnav{background:var(--main)}
+nav.gnav .wrap{display:grid; grid-template-columns:repeat(7,1fr); padding:0}
+nav.gnav a{color:#fff; text-decoration:none; font-weight:700; font-size:15px; text-align:center; padding:13px 4px; border-right:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; min-height:3rem}
+nav.gnav a:first-child{border-left:1px solid rgba(255,255,255,.25)}
+nav.gnav a:hover{background:var(--main-dark); color:#fff}
+nav.gnav a.sea{background:var(--main-dark)}
+nav.gnav a.sea:hover{background:#0d2c40}
+@media (max-width:900px){ nav.gnav .wrap{grid-template-columns:repeat(4,1fr)} nav.gnav a{border-bottom:1px solid rgba(255,255,255,.25); font-size:14px} }
+@media (max-width:520px){ nav.gnav .wrap{grid-template-columns:repeat(4,1fr)} nav.gnav a{font-size:12.5px; padding:10px 2px; line-height:1.4} nav.gnav a.sea{grid-column:span 2} }
+
+/* 重要なお知らせ */
+.alert-box{border:2px solid var(--alert); background:#fff; border-radius:4px; margin-top:20px; display:flex; gap:0; overflow:hidden}
+.alert-box .ttl{background:var(--alert); color:#fff; font-weight:700; padding:12px 18px; display:flex; align-items:center; flex:0 0 auto}
+.alert-box .body{padding:10px 18px}
+.alert-box .body p{margin:2px 0}
+@media (max-width:620px){ .alert-box{flex-direction:column} .alert-box .ttl{padding:8px 14px} }
+
+/* メイン写真 */
+.main-photo{margin:20px 0 0}
+.main-photo img{width:100%; height:400px; object-fit:cover; border:1px solid var(--line)}
+@media (max-width:720px){ .main-photo img{height:240px} }
+.main-photo figcaption{font-size:13px; color:var(--sub); padding:6px 2px 0; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.intro{margin-top:14px; max-width:52em}
+.intro p{margin:0 0 8px}
+
+/* セクション共通 */
+section{margin-top:48px; scroll-margin-top:20px}
+.sec-head{display:flex; align-items:baseline; gap:16px; border-bottom:3px solid var(--main); padding-bottom:8px; margin-bottom:20px; flex-wrap:wrap}
+.sec-head .more{margin-left:auto; font-size:14px}
+.lead{margin:0 0 16px; max-width:52em}
+
+/* 検索 */
+.search-area{background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:22px 24px}
+.search-row{display:flex; gap:0; max-width:760px}
+.search-row input{flex:1; font:inherit; font-size:16px; padding:11px 14px; border:2px solid var(--main); border-right:none; border-radius:4px 0 0 4px; min-height:3rem; min-width:0; background:#fff; color:var(--text)}
+.search-row button{background:var(--main); color:#fff; border:2px solid var(--main); border-radius:0 4px 4px 0; font-weight:700; padding:0 32px}
+.search-row button:hover{background:var(--main-dark)}
+.keywords{display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:14px; font-size:14px; align-items:center}
+.keywords .lbl{font-weight:700}
+.keywords button{background:none; border:none; color:var(--link); text-decoration:underline; padding:4px 0; min-height:2rem; font-size:14px}
+.search-results{margin-top:16px}
+.search-results ul{list-style:none; margin:0; padding:0; background:#fff; border:1px solid var(--line)}
+.search-results li{border-bottom:1px solid var(--line)}
+.search-results li:last-child{border-bottom:none}
+.search-results a{display:block; padding:11px 16px; text-decoration:none}
+.search-results a:hover{background:var(--pale2)}
+.search-results .cat{font-size:12px; color:var(--sub); margin-left:10px}
+.search-results .none{padding:12px 16px; background:#fff; border:1px solid var(--line); margin:0}
+
+/* くらしの案内アイコングリッド */
+.life-grid{display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-left:1px solid var(--line)}
+.life-grid a{display:flex; flex-direction:column; align-items:center; gap:8px; padding:22px 10px 18px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); text-decoration:none; color:var(--text); font-weight:700; font-size:15px; text-align:center; background:#fff}
+.life-grid a:hover{background:var(--pale2); color:var(--main)}
+.life-grid svg{width:44px; height:44px; stroke:var(--main); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.life-grid a small{font-weight:400; color:var(--sub); font-size:12.5px; line-height:1.5}
+.life-grid a.sea-item{background:var(--pale)}
+@media (max-width:720px){ .life-grid{grid-template-columns:repeat(2,1fr)} }
+
+/* お知らせタブ */
+.tabs{display:flex; flex-wrap:wrap; border-bottom:2px solid var(--main)}
+.tabs button{background:var(--bg); border:1px solid var(--line); border-bottom:none; border-radius:4px 4px 0 0; padding:9px 26px; font-weight:700; margin-right:4px; color:var(--sub)}
+.tabs button[aria-pressed="true"]{background:var(--main); border-color:var(--main); color:#fff}
+.news{list-style:none; margin:0; padding:0}
+.news li{display:flex; gap:14px; padding:13px 6px; border-bottom:1px solid var(--line); align-items:flex-start; flex-wrap:wrap}
+.news time{color:var(--sub); font-size:14px; flex:0 0 6.4em; padding-top:2px}
+.news .tag{flex:0 0 auto; font-size:12px; font-weight:700; padding:2px 10px; border:1px solid var(--main); color:var(--main); border-radius:2px; margin-top:3px; background:#fff}
+.news .tag.imp{border-color:var(--alert); color:var(--alert)}
+.news .body{flex:1 1 280px}
+.news .body b{display:block; font-weight:700}
+.news .body span{color:var(--sub); font-size:14.5px}
+.news-more{margin-top:14px; font-size:14px}
+
+/* 今日の沖待 */
+.today{border:1px solid var(--line); border-radius:4px; overflow:hidden}
+.today-head{background:var(--pale); padding:12px 20px; display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; border-bottom:1px solid var(--line)}
+.today-head h3{font-size:18px}
+.today-head .date{color:var(--sub); font-size:14px}
+.today table{width:100%; border-collapse:collapse}
+.today th,.today td{padding:12px 20px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+.today tr:last-child th,.today tr:last-child td{border-bottom:none}
+.today th{width:13em; background:var(--pale2); font-weight:700; font-size:15px}
+.today td .v{font-weight:700; font-size:17px}
+.today td .d{color:var(--sub); font-size:14px}
+@media (max-width:620px){ .today th{width:8.5em; padding:10px 12px} .today td{padding:10px 12px} }
+
+/* ピックアップ */
+.pickup{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+@media (max-width:860px){ .pickup{grid-template-columns:1fr} }
+.pick-card{border:1px solid var(--line); border-radius:4px; overflow:hidden; background:#fff; text-decoration:none; color:var(--text); display:block}
+.pick-card:hover{border-color:var(--main); color:var(--text)}
+.pick-card img{width:100%; aspect-ratio:16/9.5; object-fit:cover}
+.pick-card .pc-body{padding:14px 16px 16px}
+.pick-card .pc-meta{font-size:12.5px; color:var(--sub); margin-bottom:4px}
+.pick-card .pc-meta .cat{color:var(--main); font-weight:700; border:1px solid var(--main); padding:0 8px; border-radius:2px; margin-right:8px}
+.pick-card h3{font-size:17px; margin-bottom:4px}
+.pick-card p{margin:0; font-size:14px; color:var(--sub)}
+
+/* 市長の部屋・広報・人口 */
+.city-info{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+@media (max-width:860px){ .city-info{grid-template-columns:1fr} }
+.info-box{border:1px solid var(--line); border-radius:4px; background:#fff; overflow:hidden}
+.info-box .ib-head{background:var(--pale); border-bottom:1px solid var(--line); padding:10px 16px; font-weight:700; font-size:16px}
+.info-box .ib-body{padding:14px 16px}
+.info-box img{width:100%; aspect-ratio:16/10; object-fit:cover}
+.info-box figure{margin:0}
+.info-box figcaption{font-size:12.5px; color:var(--sub); padding:6px 0 0}
+.info-box ul{margin:0; padding-left:1.2em; font-size:14.5px}
+.info-box p{margin:0 0 8px; font-size:14.5px}
+.pop-table{width:100%; border-collapse:collapse; font-size:15px}
+.pop-table th,.pop-table td{padding:7px 4px; border-bottom:1px solid var(--line); text-align:left}
+.pop-table td{text-align:right; font-weight:700}
+.pop-table tr:last-child th,.pop-table tr:last-child td{border-bottom:none}
+
+/* バナー広告 */
+.ad-area{border:1px solid var(--line); border-radius:4px; padding:18px 20px; background:var(--pale2)}
+.ad-head{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:14px}
+.ad-head h3{font-size:16px}
+.ad-head a{font-size:13.5px}
+.ad-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+@media (max-width:900px){ .ad-grid{grid-template-columns:repeat(2,1fr)} }
+.ad-banner{display:block; border:1px solid var(--line); background:#fff; text-decoration:none; color:var(--text); padding:16px 14px; text-align:center; border-radius:2px; position:relative}
+.ad-banner:hover{border-color:var(--main); color:var(--text)}
+.ad-banner .ad-label{position:absolute; top:0; right:0; background:#888; color:#fff; font-size:10px; padding:1px 6px}
+.ad-banner .ad-name{font-weight:700; font-size:17px; display:block; margin-bottom:2px}
+.ad-banner .ad-copy{font-size:12.5px; color:var(--sub); display:block; line-height:1.55}
+.ad-banner.b1{border-top:4px solid var(--main)} .ad-banner.b2{border-top:4px solid var(--accent)}
+.ad-banner.b3{border-top:4px solid #2E7D5B} .ad-banner.b4{border-top:4px solid #666}
+
+/* 下層ページ型 */
+.page{margin-top:10px; padding-top:8px; scroll-margin-top:16px}
+.view{display:none}
+.view.is-active{display:block; animation:viewIn .28s ease-out}
+@keyframes viewIn{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+nav.gnav a[aria-current="page"]{background:#0d2c40; box-shadow:inset 0 -4px 0 #fff}
+.page-nav{display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; border-top:2px solid var(--main); margin-top:36px; padding-top:18px}
+.page-nav a{font-weight:700}
+.page-nav .page-top-btn{background:#fff; border:1px solid #9FB3C4; border-radius:4px; padding:8px 18px; font-weight:700; color:var(--main)}
+.page-nav .page-top-btn:hover{background:var(--pale)}
+.breadcrumb{font-size:13.5px; color:var(--sub); margin:14px 0 10px}
+.breadcrumb a{color:var(--link)}
+.page-meta{display:flex; flex-wrap:wrap; gap:4px 24px; font-size:13.5px; color:var(--sub); border-bottom:1px solid var(--line); padding-bottom:10px; margin:10px 0 18px}
+.toc{background:var(--pale2); border:1px solid var(--line); border-radius:4px; padding:14px 20px; margin-bottom:24px}
+.toc .toc-ttl{font-weight:700; margin-bottom:6px}
+.toc ul{margin:0; padding-left:1.3em; columns:2; column-gap:40px}
+@media (max-width:620px){ .toc ul{columns:1} }
+.prose p{margin:0 0 1em; max-width:54em}
+figure.photo{margin:0 0 20px}
+figure.photo img{width:100%; aspect-ratio:16/8.6; object-fit:cover; border:1px solid var(--line)}
+figure.photo figcaption{font-size:13px; color:var(--sub); padding-top:6px}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+@media (max-width:860px){ .two{grid-template-columns:1fr} }
+.subhead{font-size:22px; border-left:5px solid var(--main); padding-left:12px; margin:34px 0 14px; line-height:1.45}
+@media (max-width:720px){ .subhead{font-size:19px} }
+
+/* 表・定義リスト */
+.rows{border-top:1px solid var(--line); margin:0}
+.row{display:grid; grid-template-columns:12em 1fr; border-bottom:1px solid var(--line)}
+.row dt{font-weight:700; background:var(--pale2); padding:11px 14px; font-size:15px}
+.row dd{margin:0; padding:11px 14px}
+.row dd small{color:var(--sub)}
+@media (max-width:620px){ .row{grid-template-columns:1fr} .row dt{padding-bottom:2px} .row dd{padding-top:2px} }
+
+/* 手続きカード */
+.cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.cards.c2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:960px){ .cards{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:640px){ .cards,.cards.c2{grid-template-columns:1fr} }
+.card{border:1px solid var(--line); border-radius:4px; background:#fff; padding:18px 20px; scroll-margin-top:20px}
+.card h3{font-size:18px; margin-bottom:2px}
+.card .meta{font-size:13.5px; color:var(--main); font-weight:700; margin-bottom:10px}
+.card p{margin:0 0 10px; font-size:15px}
+.card .note{font-size:14px; color:var(--sub); border-top:1px dashed var(--line); padding-top:9px; margin-bottom:0}
+.card dl.spec{margin:0 0 10px; font-size:14.5px}
+.card dl.spec div{display:grid; grid-template-columns:6.5em 1fr; border-bottom:1px dotted var(--line); padding:5px 0}
+.card dl.spec dt{font-weight:700; color:var(--sub)}
+.card dl.spec dd{margin:0}
+
+/* 絞り込みチップ */
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px}
+.chip{background:#fff; border:1px solid var(--line); border-radius:4px; padding:7px 18px; font-weight:700; font-size:14.5px; color:var(--sub)}
+.chip:hover{border-color:var(--main); color:var(--main)}
+.chip[aria-pressed="true"]{background:var(--main); border-color:var(--main); color:#fff}
+
+/* 申込・手続きパネル */
+.panel{border:1px solid var(--line); border-radius:4px; background:#fff; padding:22px 24px; margin-top:24px; scroll-margin-top:20px}
+.panel h3{margin-bottom:6px}
+.panel .hint{color:var(--sub); font-size:14.5px; margin:0 0 16px}
+.btn{background:var(--main); color:#fff; border:1px solid var(--main); border-radius:4px; padding:10px 26px; font-weight:700}
+.btn:hover{background:var(--main-dark)}
+.btn.ghost{background:#fff; color:var(--main)}
+.btn.ghost:hover{background:var(--pale)}
+select,input[type="text"]{font:inherit; color:var(--text); background:#fff; border:1px solid #9FB3C4; border-radius:4px; padding:10px 12px; min-height:2.9rem; width:100%}
+label.flabel{display:block; font-weight:700; font-size:14.5px; margin:0 0 6px}
+.formgrid{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media (max-width:640px){ .formgrid{grid-template-columns:1fr} }
+.doc{background:#fff; border:1px solid var(--line); padding:18px 22px; white-space:pre-wrap; font-size:15.5px; line-height:2; margin-top:16px; min-height:9em}
+.copied{color:#1E6B3A; font-weight:700; font-size:14px; margin-left:12px}
+
+/* ベンチ */
+.benchwrap{display:grid; grid-template-columns:1.15fr .85fr; gap:24px; align-items:start}
+@media (max-width:760px){ .benchwrap{grid-template-columns:1fr} }
+.benchfield{background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:16px}
+.benchfield .east{text-align:center; font-weight:700; font-size:13.5px; color:var(--main); margin-bottom:12px; letter-spacing:.2em}
+.benchgrid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.bench{background:#fff; border:1px solid #9FB3C4; border-radius:4px; padding:9px 4px; font-weight:700; line-height:1.4}
+.bench small{display:block; font-size:11.5px; font-weight:400; color:var(--sub)}
+.bench.taken{background:var(--bg); color:#999}
+.bench[aria-pressed="true"]{background:var(--main); color:#fff; border-color:var(--main)}
+.bench[aria-pressed="true"] small{color:#D6E4EF}
+
+/* 歴史タブ */
+.era-panel{border:1px solid var(--line); border-radius:4px; padding:24px 26px; background:#fff}
+.era-panel .years{color:var(--accent); font-weight:700; font-size:14px; margin:2px 0 12px}
+.era-panel p{margin:0 0 1em; max-width:54em}
+.era-list{list-style:none; margin:14px 0 0; padding:0; border-top:1px solid var(--line)}
+.era-list li{display:flex; gap:18px; padding:9px 2px; border-bottom:1px solid var(--line); flex-wrap:wrap}
+.era-list b{flex:0 0 5.2em}
+
+/* メロディ */
+.melody{display:flex; gap:14px; align-items:center; padding:12px 4px; border-bottom:1px solid var(--line); flex-wrap:wrap}
+.melody .info{flex:1 1 200px}
+.melody .info b{display:block}
+.melody .info span{font-size:13.5px; color:var(--sub)}
+.bar{height:12px; background:var(--bg); border:1px solid var(--line); flex:1 1 130px; min-width:110px}
+.bar i{display:block; height:100%; background:var(--main)}
+.melody .pct{font-weight:700; min-width:3.6em; text-align:right}
+.melody-player{border:1px solid var(--line); border-radius:4px; background:var(--pale2); padding:16px 18px; margin:0 0 18px}
+.melody-player .mp-label{font-size:12.5px; font-weight:700; color:var(--main); letter-spacing:.08em; margin:0 0 2px}
+.melody-player .mp-title{font-size:19px; font-weight:700; line-height:1.45; margin:0}
+.melody-player .mp-desc{font-size:14px; color:var(--sub); margin:4px 0 12px}
+.melody-player audio{display:block; width:100%}
+.melody-player .mp-credit{font-size:12.5px; color:var(--sub); margin:10px 0 0}
+.melody .winner{font-size:12px; font-weight:700; color:#fff; background:var(--accent); border-radius:2px; padding:1px 8px; margin-left:8px; vertical-align:2px}
+
+/* FAQ・議事録 */
+details{border:1px solid var(--line); border-radius:4px; margin-bottom:10px; background:#fff}
+summary{cursor:pointer; font-weight:700; padding:14px 18px; list-style:none; display:flex; gap:12px; align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q"; color:var(--main); font-weight:700; flex:0 0 auto}
+details.minutes summary::before{content:"議"; color:var(--accent)}
+details .ans{padding:0 18px 16px 42px}
+details .ans p{margin:0 0 .7em}
+
+.callout{border:1px solid var(--line); border-left:5px solid var(--main); background:var(--pale2); border-radius:4px; padding:16px 20px; margin:22px 0}
+.callout b{color:var(--main)}
+
+/* 担当課・フィードバック */
+.contact-box{border:1px solid var(--line); border-radius:4px; margin-top:36px; overflow:hidden}
+.contact-box .cb-head{background:var(--pale); padding:9px 18px; font-weight:700; border-bottom:1px solid var(--line)}
+.contact-box .cb-body{padding:14px 18px; display:flex; flex-wrap:wrap; gap:6px 32px; font-size:15px}
+.feedback{margin-top:18px; border:1px solid var(--line); border-radius:4px; padding:16px 20px; background:var(--pale2)}
+.feedback p{margin:0 0 10px; font-weight:700}
+.feedback .fb-btns{display:flex; flex-wrap:wrap; gap:10px}
+.feedback button{background:#fff; border:1px solid #9FB3C4; border-radius:4px; padding:8px 20px; font-weight:700; color:var(--main)}
+.feedback button:hover{background:var(--pale)}
+.feedback .fb-thanks{margin:0; font-weight:400}
+
+/* フッター */
+footer{margin-top:64px; background:var(--bg); border-top:3px solid var(--main); font-size:14.5px}
+footer .wrap{padding-top:32px; padding-bottom:8px}
+.foot-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:28px}
+@media (max-width:900px){ .foot-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:560px){ .foot-grid{grid-template-columns:1fr} }
+footer h3{font-size:15px; margin-bottom:10px; color:var(--main)}
+footer ul{list-style:none; margin:0; padding:0}
+footer li{margin-bottom:6px}
+footer .fname{font-size:20px; font-weight:700; letter-spacing:.1em; color:var(--text); margin:0 0 8px}
+footer p{margin:0 0 6px}
+.foot-bottom{background:var(--main); color:#fff; margin-top:28px}
+.foot-bottom .wrap{padding-top:14px; padding-bottom:18px; font-size:13px}
+.foot-bottom p{margin:0 0 4px}
+.totop{position:fixed; right:16px; bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); width:52px; height:52px; border-radius:50%; background:#fff; border:2px solid var(--main); color:var(--main); font-size:20px; display:grid; place-items:center; z-index:60; text-decoration:none}
+.totop:hover{background:var(--pale); color:var(--main)}
+</style>
+<noscript><style>.view{display:block!important}</style></noscript>
+</head>
+<body id="top">
+
+<div class="fiction-band">
+  <div class="wrap"><span><b>架空の自治体のホームページです。</b>沖待市は実在しません。掲載写真は生成AIによるイメージです。</span></div>
+</div>
+
+<header class="sitehead">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="沖待市 トップページ">
+      <span class="crest" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="#1B4F72" stroke-width="2.6" stroke-linecap="round">
+          <path d="M31 5a13 13 0 1 0 9 20A15 15 0 0 1 31 5z" fill="#1B4F72" stroke="none"/>
+          <path d="M5 34c5-4 9-4 14 0s9 4 14 0 7-3 10-1"/>
+          <path d="M5 41c5-4 9-4 14 0s9 4 14 0 7-3 10-1"/>
+        </svg>
+      </span>
+      <span class="cityname">沖待市<small>OKIMACHI CITY</small></span>
+    </a>
+    <p class="catch">いつ来ても、いい港。<br />標高412mの港町</p>
+    <div class="head-tools">
+      <button class="tool-btn" type="button" id="supportToggle" aria-expanded="false" aria-controls="supportPanel">閲覧支援</button>
+      <button class="tool-btn" type="button" id="langToggle" aria-expanded="false" aria-controls="langPanel">Language</button>
+      <a class="tool-btn" href="#access">アクセス・施設案内</a>
+      <a class="tool-btn emergency" href="#news">緊急情報</a>
+      <button class="tool-btn searchbtn" type="button" id="searchToggle">検索</button>
+    </div>
+  </div>
+</header>
+
+<div class="support-panel" id="supportPanel" hidden>
+  <div class="wrap">
+    <div class="grp"><span class="lbl">文字サイズ</span>
+      <span class="seg" role="group" aria-label="文字サイズ">
+        <button type="button" data-fontsize="16" aria-pressed="true">標準</button>
+        <button type="button" data-fontsize="18" aria-pressed="false">大</button>
+        <button type="button" data-fontsize="20" aria-pressed="false">特大</button>
+      </span>
+    </div>
+    <div class="grp"><span class="lbl">行間</span>
+      <span class="seg" role="group" aria-label="行間">
+        <button type="button" data-lineheight="normal" aria-pressed="true">標準</button>
+        <button type="button" data-lineheight="wide" aria-pressed="false">広げる</button>
+      </span>
+    </div>
+    <div class="grp"><span class="lbl">色合い</span>
+      <span class="seg" role="group" aria-label="色合い">
+        <button type="button" data-contrast="normal" aria-pressed="true">標準</button>
+        <button type="button" data-contrast="high" aria-pressed="false">コントラストを強く</button>
+      </span>
+    </div>
+  </div>
+</div>
+<div class="support-panel" id="langPanel" hidden>
+  <div class="wrap">
+    <p><b>Foreign Language</b>　多言語ページは、海の到着後に開設する予定です。現在のところ、日本語のみでご案内しています。ご不便をおかけしますが、ご理解をお願いいたします。</p>
+  </div>
+</div>
+
+<nav class="gnav" aria-label="分類メニュー">
+  <div class="wrap">
+    <a href="#kurashi">くらし・手続き</a>
+    <a href="#library">子育て・教育</a>
+    <a href="#onsen">健康・福祉</a>
+    <a href="#festival">観光・文化</a>
+    <a href="#shops">産業・しごと</a>
+    <a href="#cityhall">市政情報</a>
+    <a href="#about" class="sea">海の受け入れ</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <div class="view is-active" id="view-top" data-title="沖待市公式ホームページ">
+  <div class="alert-box" role="region" aria-label="重要なお知らせ">
+    <div class="ttl">重要なお知らせ</div>
+    <div class="body">
+      <p><b>現在、海の到着による交通規制はありません。</b>第一桟橋先端の潮位計が11cmを示していますが、機器の点検を行っており、現時点で異常は確認されていません。東部地区の皆さまは、念のため長靴の所在をご確認ください。</p>
+    </div>
+  </div>
+
+  <figure class="main-photo">
+    <img src="assets/asset-01.webp" alt="沖待港の全景。岸壁に係船柱が並び、中央に開口部のある防波堤と消波ブロックがあり、水はない。左に陸上の船体、奥の丘に灯台が見える。" />
+    <figcaption><span>沖待港（令和8年撮影）</span><span>海の到着状況：未着</span></figcaption>
+  </figure>
+
+  <div class="intro">
+    <p>沖待市は、海のない内陸の市です。港も、灯台も、漁業協同組合もあり、ないのは海だけです。約400年前、「ここに海が来る」と告げられた日から、本市は海の到着を待っています。市はこれを「未着」と呼び、港の整備、船舶の登録、漁業の振興を、淡々と続けています。</p>
+  </div>
+
+  <!-- 検索 -->
+  <section aria-labelledby="searchH">
+    <div class="sec-head"><h2 id="searchH">情報を探す</h2></div>
+    <div class="search-area">
+      <form class="search-row" id="searchForm" role="search">
+        <label class="sr" for="searchInput">キーワードで探す</label>
+        <input type="text" id="searchInput" placeholder="キーワードを入力してください（例：漂着物）" autocomplete="off" />
+        <button type="submit">検索</button>
+      </form>
+      <div class="keywords">
+        <span class="lbl">よく検索される言葉</span>
+        <button type="button" data-keyword="ごみ">ごみ分別</button>
+        <button type="button" data-keyword="住民票">住民票</button>
+        <button type="button" data-keyword="遅延証明書">遅延証明書</button>
+        <button type="button" data-keyword="休日当番医">休日当番医</button>
+        <button type="button" data-keyword="ベンチ">ベンチ予約</button>
+        <button type="button" data-keyword="看板交換日">看板交換日</button>
+      </div>
+      <div class="search-results" id="searchResults" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- くらしの案内（アイコン） -->
+  <section aria-labelledby="lifeH">
+    <div class="sec-head"><h2 id="lifeH">くらしの案内</h2><a class="more" href="#kurashi">くらし・手続きの一覧へ</a></div>
+    <div class="life-grid">
+      <a href="#tennyu"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="28" height="32" rx="2"/><path d="M17 17h14M17 24h14M17 31h8"/></svg>転入・転出<small>泳力申告欄があります</small></a>
+      <a href="#gomi"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 16h20l-2 24H16z"/><path d="M11 16h26M19 16v-4h10v4M20 23v10M28 23v10"/></svg>ごみ・漂着物<small>収集日カレンダー</small></a>
+      <a href="#shoumei"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="9"/><path d="M18 26l-3 14 9-5 9 5-3-14"/></svg>証明書<small>海の遅延証明書ほか</small></a>
+      <a href="#library"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 10h12v28H10zM26 10h12v28H26z"/><path d="M10 38h28"/></svg>図書館・施設<small>第三十一号船</small></a>
+      <a href="#bench"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22h32M8 30h32M12 22v-6M36 22v-6M13 30v9M35 30v9"/></svg>公園ベンチ予約<small>東山公園・抽選制</small></a>
+      <a href="#onsen"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 30h28v4a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z"/><path d="M17 22c0-3 3-3 3-6M25 22c0-3 3-3 3-6M33 22c0-3 3-3 3-6"/></svg>市営銭湯「潮湯」<small>湯温は議決で決まります</small></a>
+      <a href="#access"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="8" width="24" height="24" rx="3"/><path d="M12 22h24M18 40l4-8M30 40l-4-8"/><circle cx="18" cy="27" r="1.6"/><circle cx="30" cy="27" r="1.6"/></svg>交通・アクセス<small>発車メロディ投票</small></a>
+      <a href="#todoke" class="sea-item"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30c5-5 10-5 15 0s10 5 15 0 5-4 6-3"/><path d="M6 39c5-5 10-5 15 0s10 5 15 0 5-4 6-3"/><circle cx="35" cy="14" r="6"/></svg>海が見えたとき<small>届出の方法</small></a>
+    </div>
+  </section>
+
+  <!-- お知らせ -->
+  <section id="news" aria-labelledby="newsH">
+    <div class="sec-head"><h2 id="newsH">お知らせ</h2><a class="more" href="#news">お知らせ一覧へ</a></div>
+    <div class="tabs" role="group" aria-label="お知らせの分類">
+      <button type="button" data-newsfilter="shin" aria-pressed="true">新着</button>
+      <button type="button" data-newsfilter="boshu" aria-pressed="false">募集</button>
+      <button type="button" data-newsfilter="event" aria-pressed="false">イベント</button>
+      <button type="button" data-newsfilter="nyusatsu" aria-pressed="false">入札</button>
+    </div>
+    <ul class="news" id="newsList">
+      <li data-cat="shin"><time>2026年12月22日</time><span class="tag imp">重要</span><div class="body"><b>潮位計が11cmを示しています</b><span>第一桟橋先端の潮位計が、12月20日未明から11cm前後を示し続けています。機器の点検を行っていますが、現時点で異常は確認されていません。念のため、東部地区の皆さまは長靴の所在をご確認ください。</span></div></li>
+      <li data-cat="shin"><time>2026年12月18日</time><span class="tag">くらし</span><div class="body"><b>年末年始のごみ・漂着物収集について</b><span>12月の漂着物収集は第3水曜日に実施済みです。該当物はありませんでしたが、収集車は全地区を通常どおり回りました。次回は1月第3水曜日です。</span></div></li>
+      <li data-cat="shin"><time>2026年12月12日</time><span class="tag">交通</span><div class="body"><b>冬季・駅発車メロディ住民投票の結果について</b><span>沖待駅の発車メロディは季節ごとに住民投票で決まります。今冬は「霧笛のワルツ」に決まりました。次回投票は3月です。</span></div></li>
+      <li data-cat="shin"><time>2026年12月5日</time><span class="tag">市政</span><div class="body"><b>市営銭湯「潮湯」の湯温が議決されました</b><span>12月定例市議会において、来年度の湯温は42.5℃と議決されました。想定海水温の上昇を理由とする43℃案は、賛成少数で否決されました。</span></div></li>
+      <li data-cat="shin"><time>2026年11月28日</time><span class="tag">施設</span><div class="body"><b>市立図書館・返却ポストの夜間位置について</b><span>返却ポストは夜間、第一桟橋の先端へ移動していることが確認されています。移動の経路は精査中です。夜間に返却される方は、桟橋先端までお進みください。懐中電灯の貸出しは図書館入口にあります。</span></div></li>
+      <li data-cat="shin"><time>2026年11月2日</time><span class="tag">市政</span><div class="body"><b>水平線保全区域における建築物の高さについて</b><span>市東部では水平線保全条例により、高さ12mを超える建築物は建てられません。既存の山については、所有者と協議中です。</span></div></li>
+      <li data-cat="boshu" hidden><time>2026年12月20日</time><span class="tag">募集</span><div class="body"><b>船員登録講習の受講者を募集します</b><span>ロープワーク、信号旗、水平線の見方を学ぶ年1回の講習です。修了者は船員として登録され、海が到着した際の優先乗船の権利が得られます。申込みは海待ち課窓口（内線11）まで。</span></div></li>
+      <li data-cat="boshu" hidden><time>2026年12月15日</time><span class="tag">募集</span><div class="body"><b>東山公園ベンチ最前列の抽選申込みについて</b><span>来月分の最前列（A列）は、1月1日から7日まで申込みを受け付け、10日に市役所ロビーで公開抽選を行います。平均倍率は約6倍です。</span></div></li>
+      <li data-cat="boshu" hidden><time>2026年12月1日</time><span class="tag">募集</span><div class="body"><b>市立図書館（第三十一号船）臨時職員を募集します</b><span>返却ポストの夜間位置確認業務を含みます。夜間の桟橋歩行に支障のない方。詳細は図書館窓口でご案内しています。</span></div></li>
+      <li data-cat="event" hidden><time>2026年11月15日</time><span class="tag">イベント</span><div class="body"><b>看板交換日の実施について（みなと銀座商店街）</b><span>年に一度、商店街の全店舗が店名を入れ替える「看板交換日」は、来年4月1日に実施されます。当日は各店の看板が他店のものになりますが、営業内容は変わりません。ご来街の際はご注意ください。</span></div></li>
+      <li data-cat="event" hidden><time>2026年7月21日</time><span class="tag">イベント</span><div class="body"><b>お出迎え祭を実施しました</b><span>海の日に合わせ、正装の市民約3,000人が第一桟橋で1時間、海の到着を待ちました。市長より「本年は見送り」との宣言があり、祭りは静かに閉会しました。ご参加ありがとうございました。</span></div></li>
+      <li data-cat="event" hidden><time>2026年7月1日</time><span class="tag">イベント</span><div class="body"><b>朝市（くじ引き方式）は毎週土曜日に開催しています</b><span>売る人と買う人がくじ引きで入れ替わる朝市です。くじは朝7時に、みなと銀座商店街入口で引けます。外れても買い物はできます。</span></div></li>
+      <li data-cat="nyusatsu" hidden><time>2026年12月10日</time><span class="tag">入札</span><div class="body"><b>第一桟橋先端・潮位計点検業務委託の入札について</b><span>潮位計の点検および数値の記録業務です。数値が上昇した場合も、記録は通常どおり行ってください。入札参加資格の確認は港湾整備課（内線14）まで。</span></div></li>
+      <li data-cat="nyusatsu" hidden><time>2026年11月20日</time><span class="tag">入札</span><div class="body"><b>市営駐車場（港町）係船柱塗装工事の入札結果について</b><span>落札者は市内事業者に決定しました。工事期間中も駐車場は通常どおりご利用いただけます。車止めの代わりに係船柱が立っていますので、ご注意ください。</span></div></li>
+      <li data-cat="nyusatsu" hidden><time>2026年11月6日</time><span class="tag">入札</span><div class="body"><b>防波堤出入口部・除草業務委託の入札について</b><span>防波堤中央部（出入口）の除草業務です。出入口を塞がないよう作業してください。</span></div></li>
+    </ul>
+    <p class="news-more">過去のお知らせは、市役所1階・総合案内でもご覧いただけます。</p>
+  </section>
+
+  <!-- 今日の沖待 -->
+  <section aria-labelledby="todayH">
+    <div class="sec-head"><h2 id="todayH">今日の沖待</h2></div>
+    <div class="today">
+      <div class="today-head"><h3>本日の状況</h3><span class="date" id="todayDate">—</span></div>
+      <table>
+        <tr><th scope="row">天気</th><td><span class="v" id="weatherV">—</span>　<span class="d">東部地区では、風に塩気と、かすかな硫黄の香りが混じる場合があります。</span></td></tr>
+        <tr><th scope="row">休日当番医</th><td><span class="v">沖待港町診療所</span>　<span class="d">受付は市役所守衛室経由（内線11）でご案内します。</span></td></tr>
+        <tr><th scope="row">潮位（第一桟橋）</th><td><span class="v">11cm</span>　<span class="d">目視では乾燥しています。機器は点検中です。</span></td></tr>
+        <tr><th scope="row">海の到着</th><td><span class="v">未着</span>　<span class="d">来ないという連絡は受けておりません。満潮の見込みは<span id="tideTime">—</span>（喫茶満潮・店主の体感による予報）。今日の待ち方：<span id="waitTip">—</span>。</span></td></tr>
+      </table>
+    </div>
+    <figure class="photo" style="margin-top:20px">
+      <img src="assets/asset-02.webp" alt="第一桟橋の潮位計。乾いたコンクリートの壁面に量水標が取り付けられ、足元には雑草が生えている。水はない。" style="aspect-ratio:16/7" />
+      <figcaption>第一桟橋先端の潮位計（令和8年12月撮影）。数値は11cmを示しています。</figcaption>
+    </figure>
+  </section>
+
+  <!-- ピックアップ -->
+  <section aria-labelledby="pickupH">
+    <div class="sec-head"><h2 id="pickupH">ピックアップ</h2></div>
+    <div class="pickup">
+      <a class="pick-card" href="#festival">
+        <img src="assets/asset-03.webp" alt="お出迎え祭。桟橋の上に正装の市民が並び、東の山々を見つめている。" />
+        <div class="pc-body">
+          <p class="pc-meta"><span class="cat">観光・文化</span>2026年7月21日</p>
+          <h3>お出迎え祭を実施しました</h3>
+          <p>市民約3,000人が第一桟橋で1時間待ちました。本年は見送りとなりました。</p>
+        </div>
+      </a>
+      <a class="pick-card" href="#shops">
+        <img src="assets/asset-04.webp" alt="みなと銀座商店街。通りの中央に貸しボートが置かれ、時計店の店頭に時計が並んでいる。" />
+        <div class="pc-body">
+          <p class="pc-meta"><span class="cat">産業・しごと</span>2026年11月15日</p>
+          <h3>みなと銀座商店街のご案内</h3>
+          <p>全長380m・全9店。4月1日は看板交換日です。看板ではなく店主の顔でご判断ください。</p>
+        </div>
+      </a>
+      <a class="pick-card" href="#cityhall">
+        <img src="assets/asset-05.webp" alt="沖待市役所本庁舎。市旗が掲げられ、東を向いた船員の像が立っている。" />
+        <div class="pc-body">
+          <p class="pc-meta"><span class="cat">市政情報</span>2026年12月5日</p>
+          <h3>市役所の窓口案内</h3>
+          <p>開庁時間は平日8時30分から17時15分まで。海が見えた場合は時間外でも受け付けます。</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 市長の部屋・広報・人口 -->
+  <section aria-labelledby="cityinfoH">
+    <div class="sec-head"><h2 id="cityinfoH">市政情報</h2><a class="more" href="#cityhall">市政情報の一覧へ</a></div>
+    <div class="city-info">
+      <div class="info-box">
+        <div class="ib-head">市長の部屋</div>
+        <div class="ib-body">
+          <figure>
+            <img src="assets/asset-06.webp" alt="市長執務室。机と椅子、市旗があり、人は写っていない。" />
+            <figcaption>市長（港を確認中）</figcaption>
+          </figure>
+          <p style="margin-top:10px">沖待市長の望月渚です。市政の基本は「おおむね順調」であることです。海が来る日まで、そして来た日の後も、市民の皆さまが安心して暮らせるまちづくりを進めてまいります。</p>
+          <p><a href="#cityhall">市長あいさつの全文へ</a></p>
+        </div>
+      </div>
+      <div class="info-box">
+        <div class="ib-head">広報おきまち</div>
+        <div class="ib-body">
+          <p>毎月1日発行。市役所・図書館・みなと銀座各店で配布しています。今月号の主な見出しは次のとおりです。</p>
+          <ul>
+            <li>潮位計、11cmを示す</li>
+            <li>防波堤の出入口、今年も出入口</li>
+            <li>市の魚、選定は継続</li>
+            <li>丸波、会費は今月も納付</li>
+            <li>年末年始のごみ・漂着物収集</li>
+          </ul>
+          <p style="margin-top:10px"><a href="#news">お知らせ一覧へ</a></p>
+        </div>
+      </div>
+      <div class="info-box">
+        <div class="ib-head">人口・市のあらまし</div>
+        <div class="ib-body">
+          <table class="pop-table">
+            <tr><th scope="row">人口</th><td>18,204人</td></tr>
+            <tr><th scope="row">うち船員登録者</th><td>2,310人</td></tr>
+            <tr><th scope="row">海までの距離</th><td>114km</td></tr>
+            <tr><th scope="row">市役所の標高</th><td>412m</td></tr>
+            <tr><th scope="row">造船累計</th><td>31隻（進水0隻）</td></tr>
+            <tr><th scope="row">市域面積</th><td>96.3km²</td></tr>
+          </table>
+          <p style="margin-top:10px; font-size:13px; color:var(--sub)">港湾区域は1.2km²です。海までの距離は、測量のたびに数値が変わります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- バナー広告 -->
+  <section aria-labelledby="adH">
+    <div class="ad-area">
+      <div class="ad-head"><h3 id="adH">バナー広告</h3><a href="#shops">広告掲載について</a></div>
+      <div class="ad-grid">
+        <a class="ad-banner b1" href="#shops"><span class="ad-label">広告</span><span class="ad-name">喫茶満潮</span><span class="ad-copy">満潮時のみ営業<br />名物・沖待丼（たれご飯）</span></a>
+        <a class="ad-banner b2" href="#shops"><span class="ad-label">広告</span><span class="ad-name">貸しボート なぎさ</span><span class="ad-copy">1時間500円<br />雨の日は波が高いため休業</span></a>
+        <a class="ad-banner b3" href="#shops"><span class="ad-label">広告</span><span class="ad-name">オーシャン不動産</span><span class="ad-copy">海まで徒歩0分（予定）<br />船型市営住宅もご案内</span></a>
+        <a class="ad-banner b4" href="#shops"><span class="ad-label">広告</span><span class="ad-name">丸波</span><span class="ad-copy">みなと銀座商店街<br />会費は毎月納付しています</span></a>
+      </div>
+      <p style="font-size:12.5px; color:var(--sub); margin:12px 0 0">広告の内容については、市が保証・推奨するものではありません。</p>
+    </div>
+  </section>
+
+  </div><!-- /トップページ -->
+
+  <!-- 市の紹介 -->
+  <section class="page view" id="about" data-title="市の紹介｜沖待市公式ホームページ" aria-labelledby="aboutH">
+    <p class="breadcrumb"><a href="#top">トップページ</a> ＞ 海の受け入れ ＞ 市の紹介</p>
+    <h2 id="aboutH">市の紹介</h2>
+    <p class="page-meta"><span>更新日：2026年12月22日</span><span>ページ番号：1001</span><span>担当：海待ち課</span></p>
+    <nav class="toc" aria-label="目次">
+      <p class="toc-ttl">目次</p>
+      <ul>
+        <li><a href="#about-overview">沖待市の概要</a></li>
+        <li><a href="#about-symbols">市の鳥・魚・花・木</a></li>
+        <li><a href="#history">市の歴史</a></li>
+        <li><a href="#festival">祭りと名物</a></li>
+      </ul>
+    </nav>
+    <h3 class="subhead" id="about-overview">沖待市の概要</h3>
+    <div class="prose">
+      <p>沖待市は、山に囲まれた高原の盆地に位置する人口約1万8千人の市です。標高は412m。最寄りの海までは114kmあります。にもかかわらず本市には港があり、灯台があり、漁業協同組合があり、市民の8人に1人が船員として登録されています。これは約400年前、旅の測量師が「ここに海が来る」と告げて去ったことに始まります（詳しくは<a href="#history">市の歴史</a>をご覧ください）。</p>
+      <p>海が来る時期については、測量師の残した文書の該当箇所が虫に食われており、判読できません。市はこの状態を「未着」と呼び、到着に備えた行政を続けています。港は整備され、防波堤は完成し、船舶は31隻建造されました。完成した船は順次、図書館・公民館・市営住宅として使用されています。海が到着した際には、本来の用途に戻す予定です。</p>
+      <p>産業は、造船、ロープ製造、灯台用レンズの研磨、そして高原野菜です。特にロープとレンズは品質の高さで知られ、海のある自治体からも注文を受けています。漁獲量は長年0トンでしたが、平成18年度からは0.1トンと記録されています。内訳は精査中です。</p>
+      <p>市民の暮らしは、ほかの内陸の市と大きく変わりません。ただ、転入届には泳力の申告欄があり、ごみの収集日には「漂着物」の区分があり、駅の発車メロディは住民投票で決まります。待つことは、本市では特別なことではなく、日常の手続きの一部です。</p>
+    </div>
+    <figure class="photo">
+      <img src="assets/asset-07.webp" alt="港町の桜並木。歩道に花びらが散り、東向きのベンチがあり、奥の丘に灯台が見える。" style="aspect-ratio:16/8" />
+      <figcaption>港町の桜並木と灯台（令和8年4月撮影）。ベンチは東を向いています。</figcaption>
+    </figure>
+    <figure class="photo">
+      <img src="assets/asset-08.webp" alt="市立図書館として使用中の第三十一号船。芝生の上に船体があり、左に灯台、草原へ伸びる桟橋が見える。水はない。" style="aspect-ratio:16/8" />
+      <figcaption>市立図書館（第三十一号船）と第一桟橋（令和8年撮影）。</figcaption>
+    </figure>
+    <figure class="photo">
+      <img src="assets/asset-09.webp" alt="高原野菜畑。キャベツとレタスの畝、ビニールハウス、軽トラックがあり、奥は山である。" style="aspect-ratio:16/8" />
+      <figcaption>山側地区の高原野菜畑（令和8年撮影）。本市の主な産業のひとつです。</figcaption>
+    </figure>
+    <h3 class="subhead" id="about-symbols">市の鳥・魚・花・木</h3>
+    <dl class="rows">
+      <div class="row"><dt>市の鳥</dt><dd>ウミネコ <small>（年に数羽、迷い込んできます。市では保護し、東へ放鳥しています）</small></dd></div>
+      <div class="row"><dt>市の魚</dt><dd>選定中 <small>（昭和46年から選定委員会を設置しています。候補はアジ、サバ、その他）</small></dd></div>
+      <div class="row"><dt>市の花</dt><dd>ハマナス <small>（毎年植えています。定着は今後の課題です）</small></dd></div>
+      <div class="row"><dt>市の木</dt><dd>クロマツ <small>（防風・防潮のため、東部に約4,000本が植えられています）</small></dd></div>
+      <div class="row"><dt>姉妹都市</dt><dd>沿岸部の3市と提携しています <small>（いずれも「海が着いたら真っ先に知らせる」協定を結んでいます）</small></dd></div>
+      <div class="row"><dt>市章</dt><dd>月と波を図案化したものです <small>（波は、到着後の姿を表しています）</small></dd></div>
+    </dl>
+    <div class="contact-box">
+      <div class="cb-head">このページに関するお問い合わせ</div>
+      <div class="cb-body"><span>海待ち課（市役所2階）</span><span>電話：内線11</span><span>受付：平日8時30分から17時15分まで</span></div>
+    </div>
+  </section>
+
+  <!-- くらし・手続き -->
+  <section class="page view" id="kurashi" data-title="くらし・手続き｜沖待市公式ホームページ" aria-labelledby="kurashiH">
+    <p class="breadcrumb"><a href="#top">トップページ</a> ＞ くらし・手続き</p>
+    <h2 id="kurashiH">くらし・手続き</h2>
+    <p class="page-meta"><span>更新日：2026年12月18日</span><span>ページ番号：2001</span><span>担当：市民課</span></p>
+    <nav class="toc" aria-label="目次">
+      <p class="toc-ttl">目次</p>
+      <ul>
+        <li><a href="#tennyu">転入・転出の届出</a></li>
+        <li><a href="#shoumei">海の遅延証明書</a></li>
+        <li><a href="#gomi">ごみ・漂着物の収集</a></li>
+        <li><a href="#todoke">海が見えた場合の届出</a></li>
+        <li><a href="#library">市立図書館（第三十一号船）</a></li>
+        <li><a href="#onsen">市営銭湯「潮湯」と公園ベンチ</a></li>
+        <li><a href="#districtPanel">地区別・収集日カレンダー</a></li>
+        <li><a href="#bench">東山公園ベンチ空き状況</a></li>
+      </ul>
+    </nav>
+    <p class="lead">本市の手続きは、一般的な自治体のものに、海の到着に備えたものが加わった形になっています。分からないことがあれば、市役所1階・総合案内へお越しください。東を向いて立っている職員が目印です。</p>
+    <figure class="photo">
+      <img src="assets/asset-10.webp" alt="市役所1階の窓口。カウンターと待合椅子があり、人は写っていない。" style="aspect-ratio:16/7.5" />
+      <figcaption>市役所1階・市民課窓口（令和8年撮影）。混雑状況は窓口でご確認ください。</figcaption>
+    </figure>
+    <div class="cards c2">
+      <article class="card" id="tennyu">
+        <h3>転入・転出の届出</h3>
+        <p class="meta">市民課（市役所1階）</p>
+        <dl class="spec">
+          <div><dt>対象</dt><dd>市外から転入される方、市外へ転出される方</dd></div>
+          <div><dt>受付場所</dt><dd>市民課窓口（平日8時30分から17時15分まで）</dd></div>
+          <div><dt>必要なもの</dt><dd>本人確認書類、転出証明書（転入の場合）</dd></div>
+          <div><dt>手数料</dt><dd>無料</dd></div>
+        </dl>
+        <p>転入届には、通常の記入欄に加えて「泳力申告欄」があります（25m以上／25m未満／泳げない／海で判断する）。泳げない方も転入できます。市営プール「沖待マリーナ（屋内）」で毎月、初心者向け講習を行っています。</p>
+        <p class="note">注意事項：船にお住まいの世帯は、船舶への住所登録もあわせて行ってください。住所は「沖待市港町○番地 船名○号」と表記されます。</p>
+      </article>
+      <article class="card" id="shoumei">
+        <h3>海の遅延証明書</h3>
+        <p class="meta">海待ち課（市役所2階）</p>
+        <dl class="spec">
+          <div><dt>対象</dt><dd>どなたでも申請できます</dd></div>
+          <div><dt>受付場所</dt><dd>海待ち課窓口</dd></div>
+          <div><dt>必要なもの</dt><dd>申請書（窓口にあります）</dd></div>
+          <div><dt>手数料</dt><dd>1通200円</dd></div>
+        </dl>
+        <p>海が未着であることを証明する書類です。昭和46年、海の到着予定年が過ぎたことを受けて発行を開始しました。勤務先や学校への説明、結婚式の日取りの相談などにご利用いただけます。</p>
+        <p class="note">注意事項：証明書には「当市に到着予定の海は、本日現在、未着であることを証明します」と記載されます。到着した場合は、証明書は自動的に無効となります。</p>
+      </article>
+      <article class="card" id="gomi">
+        <h3>ごみ・漂着物の収集</h3>
+        <p class="meta">環境課</p>
+        <dl class="spec">
+          <div><dt>対象</dt><dd>市内全世帯</dd></div>
+          <div><dt>収集時間</dt><dd>朝8時までにお出しください</dd></div>
+          <div><dt>漂着物</dt><dd>毎月第3水曜日（全地区共通）</dd></div>
+          <div><dt>手数料</dt><dd>無料</dd></div>
+        </dl>
+        <p>燃えるごみ、燃えないごみ、資源ごみに加え、第3水曜日は「漂着物」の収集日です。該当物がない月も、収集車は全地区を回ります。回ること自体が、到着への備えであるためです。</p>
+        <p class="note">注意事項：貝殻は漂着物として出せません。市内への貝殻の持ち込みは条例で禁止されています（海に誤解を与えるため）。</p>
+      </article>
+      <article class="card" id="todokeCard">
+        <h3>海が見えた場合の届出</h3>
+        <p class="meta">海待ち課（24時間受付）</p>
+        <dl class="spec">
+          <div><dt>対象</dt><dd>海が見えた方</dd></div>
+          <div><dt>受付場所</dt><dd>海待ち課窓口（夜間は守衛室）</dd></div>
+          <div><dt>必要なもの</dt><dd>届出書（見えた方角、そのときの気持ち）</dd></div>
+          <div><dt>手数料</dt><dd>無料</dd></div>
+        </dl>
+        <p>海が見えた場合は、速やかに届け出てください。届出書には、見えた方角と、そのときの気持ちを記入する欄があります。気持ちの記入は任意ですが、統計のため、できるだけご記入ください。</p>
+        <p class="note">注意事項：過去の届出は累計1,204件。うち実際に海であったものは0件です。内訳は、雲、霧、遠くのビニールハウス、その他となっています。</p>
+      </article>
+      <article class="card" id="library">
+        <h3>市立図書館（第三十一号船）</h3>
+        <p class="meta">港町／9時から20時まで（月曜休館）</p>
+        <dl class="spec">
+          <div><dt>対象</dt><dd>どなたでも利用できます</dd></div>
+          <div><dt>蔵書</dt><dd>約14万冊</dd></div>
+          <div><dt>返却ポスト</dt><dd>昼間は船の入口横、夜間は第一桟橋先端</dd></div>
+          <div><dt>利用料</dt><dd>無料</dd></div>
+        </dl>
+        <p>図書館は、建造された船の中で最も新しい第三十一号船を使用しています。返却ポストは昼間は船の入口横にありますが、夜間は第一桟橋の先端へ移動していることが確認されています。</p>
+        <p class="note">注意事項：移動の経路と理由は精査中です。夜間に返却される方は、足元にご注意のうえ桟橋先端までお進みください。</p>
+      </article>
+      <article class="card" id="onsen">
+        <h3>市営銭湯「潮湯」と公園ベンチ</h3>
+        <p class="meta">保健課・公園緑地課</p>
+        <dl class="spec">
+          <div><dt>湯温</dt><dd>42.5℃（市議会の議決による）</dd></div>
+          <div><dt>ベンチ予約</dt><dd>最前列は抽選制、二・三列目は先着予約制</dd></div>
+          <div><dt>申込期間</dt><dd>毎月1日から7日まで（抽選分）</dd></div>
+          <div><dt>受付</dt><dd>市役所窓口・電話（内線12）</dd></div>
+        </dl>
+        <p>湯境地区の温泉を使う市営銭湯「潮湯」の湯温は、合併協定により市議会の議決で決まります。今年度は42.5℃です（審議の様子は<a href="#cityhall">市政情報</a>の議事録をご覧ください）。また、東山公園のベンチは予約・抽選制です。</p>
+        <p class="note">注意事項：東向き最前列は抽選のため、毎月1日から7日までにお申し込みください。下の空き状況は本日の目安です。</p>
+      </article>
+    </div>
+
+    <figure class="photo" style="margin-top:24px">
+      <img src="assets/asset-11.webp" alt="資源ごみ集積所。ネットのかかった瓶と缶のコンテナが、住宅地の道路脇に置かれている。" style="aspect-ratio:16/7.5" />
+      <figcaption>資源ごみ集積所（令和8年撮影）。漂着物の収集日は第3水曜日です。</figcaption>
+    </figure>
+
+    <div class="panel" id="districtPanel">
+      <h3>地区別・収集日カレンダー</h3>
+      <p class="hint">お住まいの地区を選ぶと、収集日が表示されます。漂着物の日は全地区共通で第3水曜日です。</p>
+      <div class="chips" role="group" aria-label="地区の選択">
+        <button class="chip" data-district="minato" aria-pressed="true">港町・本町</button>
+        <button class="chip" data-district="higashi" aria-pressed="false">東部（防波堤側）</button>
+        <button class="chip" data-district="yama" aria-pressed="false">山側・高原地区</button>
+        <button class="chip" data-district="eki" aria-pressed="false">駅前・新興住宅地</button>
+      </div>
+      <dl class="rows" id="districtRows" aria-live="polite"></dl>
+    </div>
+
+    <div class="panel" id="bench">
+      <h3>東山公園ベンチ　空き状況</h3>
+      <p class="hint">東向きのベンチは、海の到着を待つのに適した向きです。ベンチを選ぶと詳細が表示されます。予約は市役所窓口・電話（内線12）で受け付けています。</p>
+      <figure class="photo">
+        <img src="assets/asset-12.webp" alt="東山公園。滑り台とブランコがあり、ベンチが東の山々を向いて並んでいる。遠景に数名の利用者がいる。" style="aspect-ratio:16/7.5" />
+        <figcaption>東山公園（令和8年撮影）。ベンチはすべて東を向いています。</figcaption>
+      </figure>
+      <div class="benchwrap">
+        <div class="benchfield">
+          <div class="east">東　→　海の来る方角</div>
+          <div class="benchgrid" id="benchGrid"></div>
+        </div>
+        <div>
+          <p id="benchInfo" style="margin:0">ベンチを選んでください。最前列（A列）は眺望がよく、到着の瞬間を最初に目撃できる位置とされています。</p>
+          <p style="margin:16px 0 0"><button class="btn ghost" id="benchDraw" type="button">最前列の抽選を試す</button></p>
+          <p id="benchDrawResult" aria-live="polite" style="font-size:14px; color:var(--sub); margin:8px 0 0"></p>
+        </div>
+      </div>
+      <dl class="rows" style="margin-top:20px">
+        <div class="row"><dt>最前列（A列）</dt><dd>抽選制です。毎月1日から7日まで申し込みを受け付け、10日に市役所ロビーで公開抽選を行います。平均倍率は約6倍です。</dd></div>
+        <div class="row"><dt>二・三列目</dt><dd>先着予約制です。窓口と電話で、利用日の1か月前から受け付けます。</dd></div>
+        <div class="row"><dt>海が到着した場合</dt><dd>その日の予約はすべて無効となります。全員で立ってお迎えください。抽選に当選されていた方には、翌日の最前列を優先的にご案内します。</dd></div>
+      </dl>
+    </div>
+
+    <div class="panel" id="todoke">
+      <h3>「海が見えた場合の届出書」を作る</h3>
+      <p class="hint">方角と気持ちを入力すると、届出書の文面を作成します。作成した文面はコピーして、窓口へお持ちください。</p>
+      <div class="formgrid">
+        <div>
+          <label class="flabel" for="todokeDir">見えた方角</label>
+          <select id="todokeDir">
+            <option value="東">東（通常の到着方角）</option>
+            <option value="東南東">東南東</option>
+            <option value="北東">北東</option>
+            <option value="真上">真上（念のため）</option>
+            <option value="分からない">分からない</option>
+          </select>
+        </div>
+        <div>
+          <label class="flabel" for="todokeFeel">そのときの気持ち</label>
+          <input type="text" id="todokeFeel" placeholder="例：ついに来たと思い、正座しました" maxlength="60" />
+        </div>
+      </div>
+      <p style="margin:18px 0 0">
+        <button class="btn" id="todokeMake" type="button">届出書を作成する</button>
+        <button class="btn ghost" id="todokeCopy" type="button">文面をコピー</button>
+        <span class="copied" id="todokeCopied" aria-live="polite"></span>
+      </p>
+      <div class="doc" id="todokeDoc">ここに届出書が表示されます。</div>
+    </div>
+
+    <div class="contact-box">
+      <div class="cb-head">このページに関するお問い合わせ</div>
+      <div class="cb-body"><span>市民課（市役所1階）</span><span>電話：内線10</span><span>海の届出は海待ち課（内線11）</span></div>
+    </div>
+  </section>
+
+  <!-- 産業・しごと -->
+  <section class="page view" id="shops" data-title="みなと銀座商店街｜沖待市公式ホームページ" aria-labelledby="shopsH">
+    <p class="breadcrumb"><a href="#top">トップページ</a> ＞ 産業・しごと ＞ みなと銀座商店街</p>
+    <h2 id="shopsH">みなと銀座商店街</h2>
+    <p class="page-meta"><span>更新日：2026年11月15日</span><span>ページ番号：3001</span><span>担当：産業振興課</span></p>
+    <figure class="photo">
+      <img src="assets/asset-13.webp" alt="みなと銀座商店街のアーケード。両側に店舗が並び、通路の中央に貸しボートが置かれている。閉まったままのシャッターがある。" />
+      <figcaption>みなと銀座商店街アーケード（令和8年撮影）。商店街のBGMは、当番の店主による生演奏です。</figcaption>
+    </figure>
+    <div class="prose">
+      <p>駅前から港町へ続く全長380mの商店街です。全9店。年に一度、4月1日の「看板交換日」には全店舗が店名を入れ替えます。当日は鮮魚店の看板で喫茶店が営業し、時計店の看板で理容店が営業します。営業内容は変わりません。初めての方は、看板ではなく店主の顔で判断してください。</p>
+      <p>また、毎週土曜日の朝市では、売る人と買う人がくじ引きで入れ替わります。当選したお客さまは、その日だけ店側に立って商品を売ります。売れ残った場合は、元の店主が買い取ります。</p>
+    </div>
+    <figure class="photo">
+      <img src="assets/asset-14.webp" alt="鮮魚店の店頭。氷の陳列台に氷だけが敷かれ、魚はない。脇に青いコンテナと白い看板がある。" style="aspect-ratio:16/8" />
+      <figcaption>鮮魚　魚待の店頭（令和8年撮影）。本日の入荷はありません。氷は毎朝新しく敷かれます。</figcaption>
+    </figure>
+    <h3 class="subhead">店舗一覧</h3>
+    <div class="chips" role="group" aria-label="店舗の絞り込み">
+      <button class="chip" data-shopfilter="all" aria-pressed="true">全店</button>
+      <button class="chip" data-shopfilter="food" aria-pressed="false">飲食</button>
+      <button class="chip" data-shopfilter="retail" aria-pressed="false">小売</button>
+      <button class="chip" data-shopfilter="service" aria-pressed="false">サービス</button>
+      <button class="chip" data-shopfilter="unknown" aria-pressed="false">業種不明</button>
+    </div>
+    <div class="cards" id="shopCards">
+      <article class="card" data-shopcat="food">
+        <h3>喫茶満潮</h3><p class="meta">飲食／営業は満潮時のみ</p>
+        <p>満潮の時刻にだけ開店する喫茶店です。満潮の判断は店主の体感によります。店主が「満ちてきた」と感じた日は開き、感じない日は開きません。名物は「沖待丼（たれご飯）」。具は海の到着後に載ります。引換券に期限はありません。</p>
+        <p class="note">開店の目安は、このページの「今日の沖待」に掲載しています。店主の体感と実際の潮位が一致した例は、まだありません。</p>
+      </article>
+      <article class="card" data-shopcat="retail">
+        <h3>鮮魚　魚待</h3><p class="meta">小売／毎日営業</p>
+        <p>店頭には毎日「本日の入荷　なし」と掲示されています。氷のトレイは毎朝、新しく敷かれます。店主は入荷を待つあいだ、書道教室を開いており、そちらが主な収入です。字は大変うまいと評判です。</p>
+        <p class="note">平成18年には「アジ 1」と掲示された日がありました。詳細は精査中です。</p>
+      </article>
+      <article class="card" data-shopcat="service">
+        <h3>貸しボート　なぎさ</h3><p class="meta">サービス／9時から17時まで</p>
+        <p>ボートの貸出しを行っています。ボートは商店街の路面に置かれており、利用者はその場で乗船します。1時間500円。利用者の約7割が延長します。何をしているのかは、利用者ごとに異なります。</p>
+        <p class="note">雨の日は「波が高い」ため、貸出しを中止する場合があります。</p>
+      </article>
+      <article class="card" data-shopcat="service">
+        <h3>理容キャプテン</h3><p class="meta">サービス／予約優先</p>
+        <p>前髪を水平線のようにまっすぐ揃える技術で知られる理容店です。店主は元・船員登録者で、散髪中は航海の話をします。航海の経験はありませんが、話は具体的です。</p>
+        <p class="note">「水平線カット」は1,800円。傾きの指定はできません。水平です。</p>
+      </article>
+      <article class="card" data-shopcat="retail">
+        <h3>古書　砂洲堂</h3><p class="meta">小売／11時から19時まで</p>
+        <p>海辺の町を舞台にした小説を中心に扱う古書店です。当店の本は、新刊であってもページのあいだから砂が出てくることがあります。店主は「仕入れの関係」と説明しています。</p>
+        <p class="note">砂の産地は特定できていません。市の調査では、本市の土とは成分が異なるとのことです。</p>
+      </article>
+      <article class="card" data-shopcat="service">
+        <h3>クリーニング　シオカゼ</h3><p class="meta">サービス／塩抜き無料</p>
+        <p>通常のクリーニングに加え、衣類の「塩抜き」を無料で行っています。昨年度の塩抜き件数は212件。塩が付着する理由は分かっていませんが、東部地区のお客さまに多い傾向があります。</p>
+        <p class="note">仕上がりは通常2日。塩抜きのみの場合は当日仕上げです。</p>
+      </article>
+      <article class="card" data-shopcat="service">
+        <h3>オーシャン不動産</h3><p class="meta">サービス／物件案内</p>
+        <p>市内の賃貸・売買を扱う不動産店です。物件情報には「海まで徒歩0分（予定）」と記載されています。予定は未定ですが、記載は全物件で統一されています。</p>
+        <p class="note">船への入居を希望される方には、市営住宅（船型）をご案内します。揺れはありません。</p>
+      </article>
+      <article class="card" data-shopcat="retail">
+        <h3>ときわ時計店</h3><p class="meta">小売・修理／店内の全時計が11分遅れ</p>
+        <p>店内に並ぶ時計はすべて、正確な時刻より11分遅れています。店主はこれを「海の現地時間」と呼んでいます。修理に出した時計も、11分遅れて戻ってきます。故障ではありません。</p>
+        <p class="note">正確な時刻が必要な方は、向かいの喫茶満潮の店主に体感で聞いてください。そちらも正確ではありません。</p>
+      </article>
+      <article class="card" data-shopcat="unknown">
+        <h3>丸波</h3><p class="meta">業種不明／シャッターが開いた記録なし</p>
+        <p>商店街の中央にある店舗です。シャッターが開いた記録は、商店会の結成以来ありません。業種は不明です。ただし商店会費は毎月、遅れることなく納付されています。</p>
+        <p class="note">会費の振込名義は、日によって「ナミ」の場合と「シオミ」の場合があります。商店会では、どちらも丸波として処理しています。</p>
+      </article>
+    </div>
+    <div class="callout">
+      <b>商店街BGM当番表</b>　商店街のBGMは録音ではなく、当番の店主による生演奏です。月曜：理容キャプテン（ハーモニカ）、水曜：古書砂洲堂（ギター）、金曜：貸しボートなぎさ（アコーディオン）、土曜：全店（朝市のくじで決まります）。演奏中も通常どおり営業しています。
+    </div>
+    <div class="contact-box">
+      <div class="cb-head">このページに関するお問い合わせ</div>
+      <div class="cb-body"><span>産業振興課（市役所2階）</span><span>電話：内線13</span><span>広告掲載の申込みもこちらで受け付けています</span></div>
+    </div>
+  </section>
+
+  <!-- 市の歴史 -->
+  <section class="page view" id="history" data-title="市の歴史｜沖待市公式ホームページ" aria-labelledby="historyH">
+    <p class="breadcrumb"><a href="#top">トップページ</a> ＞ 海の受け入れ ＞ 市の歴史</p>
+    <h2 id="historyH">市の歴史</h2>
+    <p class="page-meta"><span>更新日：2026年12月22日</span><span>ページ番号：1002</span><span>担当：市史編さん室</span></p>
+    <p class="lead">沖待市の歴史は、ひとりの旅人と、読み取れない一文から始まります。時代を選ぶと、その頃の記録が表示されます。記録は市史編さん室が保管する資料に基づいています。</p>
+    <figure class="photo">
+      <img src="assets/asset-15.webp" alt="第一桟橋の白黒写真。草原へ伸びる木製の桟橋と、丘の上の灯台が見える。水はない。" style="aspect-ratio:16/7; object-position:left center" />
+      <figcaption>第一桟橋（昭和38年撮影、市史編さん室蔵）。当時も水はありませんでした。</figcaption>
+    </figure>
+    <div class="chips" role="group" aria-label="時代の選択">
+      <button class="chip" data-era="origin" aria-pressed="true">起源（1612年から）</button>
+      <button class="chip" data-era="edo" aria-pressed="false">江戸・明治</button>
+      <button class="chip" data-era="rail" aria-pressed="false">鉄道と市制</button>
+      <button class="chip" data-era="delay" aria-pressed="false">遅延の時代</button>
+      <button class="chip" data-era="now" aria-pressed="false">平成18年と現在</button>
+    </div>
+
+    <article class="era-panel" data-erapan="origin">
+      <h3>測量師の言葉</h3><p class="years">1612年（慶長17年）から</p>
+      <p>1612年、旅の測量師・汐見弥右衛門がこの盆地を訪れ、三泊のあいだ土地を測り、「ここに海が来る」と告げて出立しました。海がいつ来るかは、彼が宿に残した文書に記されていたとされますが、該当箇所は虫に食われており、現在も判読できません。</p>
+      <p>なお、宿代三泊分は未払いのままです。宿の主人は「海が来たら払いに来る約束だった」と証言を残しています。市ではこの未払いを、市の負債ではなく、約束として引き継いでいます。</p>
+      <ul class="era-list">
+        <li><b>1612年</b><span>汐見弥右衛門が来訪。「ここに海が来る」と告げて出立。宿代三泊分、未払い。</span></li>
+        <li><b>1613年</b><span>村人により、最初の桟橋が草原へ向けて建設される。長さ約40m。</span></li>
+        <li><b>1688年</b><span>灯明台が完成。現在の灯台の前身。火は一晩も絶やされたことがないとされる。</span></li>
+      </ul>
+    </article>
+
+    <article class="era-panel" data-erapan="edo" hidden>
+      <h3>「おおむね順調」</h3><p class="years">1791年から1912年まで</p>
+      <p>江戸時代、藩から「海の件はいかがか」と照会があった際、村は「おおむね順調」と回答しました。この回答は現在も、本市の行政文書の基本姿勢として受け継がれています。</p>
+      <p>明治に入り、県の役人が視察に訪れました。報告書には「水なきを除き、申し分なし」と記されています。桟橋、灯台、船着き場の整備状況はいずれも良好と評価されました。水については、引き続き待つこととされました。</p>
+      <ul class="era-list">
+        <li><b>1791年</b><span>藩の照会に「おおむね順調」と回答。</span></li>
+        <li><b>1874年</b><span>県の役人が視察。「水なきを除き、申し分なし」と報告。</span></li>
+        <li><b>1903年</b><span>漁業協同組合が設立される。組合員は当時から船員として登録されている。</span></li>
+      </ul>
+    </article>
+
+    <article class="era-panel" data-erapan="rail" hidden>
+      <h3>鉄道と、海水浴客</h3><p class="years">1929年から1954年まで</p>
+      <p>1929年、鉄道が開通し沖待駅ができました。駅名と「港町」の地名から海水浴場があると誤解した行楽客が、その夏、多数来訪しました。市は急きょ、草原にパラソルを並べて対応しました。来訪者の多くは「思っていたのと違うが、悪くない」と述べたと記録されています。</p>
+      <p>1954年、周辺の町村と合併し、市制が施行されました。合併の条件のひとつは「海は山側に来ないこと」でした。山側の町村が、水没への不安から求めたものです。市はこの条件を受け入れ、海は東から来るものとして、東部の整備を進めています。なお、東部の湯境村との合併に際しては、湯境橋の中央を旧村境として残すこと、温泉の湯温は市議会で決めることが、合併協定に明記されました。いずれも現在まで守られています。</p>
+      <ul class="era-list">
+        <li><b>1929年</b><span>鉄道開通。海水浴客が誤って多数来訪。草原にパラソルを設置して対応。</span></li>
+        <li><b>1954年</b><span>合併により市制施行。条件は「海は山側に来ないこと」。</span></li>
+      </ul>
+    </article>
+
+    <article class="era-panel" data-erapan="delay" hidden>
+      <h3>遅延証明と、防波堤</h3><p class="years">1971年から1988年まで</p>
+      <p>1971年、市は初めて「海の到着予定年」を発表しました。根拠は、文書の虫食い部分の推定復元によるものでした。予定年が過ぎても海は来ず、市は責任の所在を明らかにするため、「海の遅延証明書」の発行を開始しました。証明書は現在も発行されています。</p>
+      <p>1988年、防波堤が完成しました。しかし完成直後、「このままでは海が入れない」という市民の指摘を受け、中央部40mが撤去されました。防波堤は現在も、中央が開いた形で立っています。市の説明は「出入口」です。</p>
+      <ul class="era-list">
+        <li><b>1971年</b><span>到着予定年を発表。過ぎても来ず、遅延証明書の発行を開始。市の魚の選定委員会もこの年に設置。</span></li>
+        <li><b>1988年</b><span>防波堤が完成。「海が入れない」との指摘により中央40mを撤去。</span></li>
+      </ul>
+    </article>
+
+    <article class="era-panel" data-erapan="now" hidden>
+      <h3>平成18年と、現在</h3><p class="years">2006年から現在まで</p>
+      <p>2006年（平成18年）は、本市の記録に小さな変化が重なった年です。市内の井戸水から塩分が検出され、空網神事では初めて「アジ 1」が記録され、鮮魚店の店頭には「本日の入荷　アジ 1」と掲示されました。漁獲量の統計も、この年から0トンではなく0.1トンとなっています。いずれも内訳は精査中です。</p>
+      <p>同年、市史編さん室が旧宿場の宿帳を調査したところ、平成18年の欄に「汐見」という署名があり、三泊分の宿代が支払われた記録が残っていました。市では、署名の主が誰であるかについて、見解を示していません。</p>
+      <p>2019年、潮位計が3cmを示しました。機器を交換したところ、今度は4cmを示しました。そして現在、潮位計は11cmを示しています。市は機器の点検を続けています。異常は確認されていません。</p>
+      <ul class="era-list">
+        <li><b>2006年</b><span>井戸水から塩分を検出。空網神事で「アジ 1」。宿帳に「汐見」の署名と宿代の支払い記録。</span></li>
+        <li><b>2019年</b><span>潮位計が3cmを示す。交換後は4cm。</span></li>
+        <li><b>現在</b><span>潮位計は11cm。海は未着。本日も通常どおり行政を行っています。</span></li>
+      </ul>
+    </article>
+
+    <div class="contact-box">
+      <div class="cb-head">このページに関するお問い合わせ</div>
+      <div class="cb-body"><span>市史編さん室（市役所3階）</span><span>電話：内線15</span><span>虫食い文書の復元作業を公開しています</span></div>
+    </div>
+  </section>
+
+  <!-- 観光・文化 -->
+  <section class="page view" id="festival" data-title="祭りと名物｜沖待市公式ホームページ" aria-labelledby="festivalH">
+    <p class="breadcrumb"><a href="#top">トップページ</a> ＞ 観光・文化 ＞ 祭りと名物</p>
+    <h2 id="festivalH">祭りと名物</h2>
+    <p class="page-meta"><span>更新日：2026年7月21日</span><span>ページ番号：4001</span><span>担当：観光文化課</span></p>
+    <figure class="photo">
+      <img src="assets/asset-16.webp" alt="お出迎え祭。桟橋の上に正装の市民が並び、東の山々を見つめている。右手に屋台、草原に空網神事の網がある。" />
+      <figcaption>お出迎え祭（令和8年撮影）。市民は桟橋の上で東を向き、1時間待ちます。</figcaption>
+    </figure>
+    <figure class="photo">
+      <img src="assets/asset-17.webp" alt="沖待丼。丼のご飯にたれだけがかかっており、具はない。脇に引換券と水の入ったコップがある。" style="aspect-ratio:16/7.5" />
+      <figcaption>名物・沖待丼（令和8年撮影）。具は海の到着後に載ります。引換券に期限はありません。</figcaption>
+    </figure>
+    <div class="cards">
+      <article class="card">
+        <h3>お出迎え祭</h3><p class="meta">海の日／第一桟橋</p>
+        <p>本市最大の祭りです。正装した市民が桟橋に並び、東を向いて1時間、海の到着を待ちます。1時間後、市長が「本年は見送り」と宣言し、祭りは終わります。屋台は出ます。花火も上がります。待つことが祭りの本体です。</p>
+        <p class="note">雨天の場合は「海が近づいている可能性がある」として、規模を拡大して実施します。</p>
+      </article>
+      <article class="card">
+        <h3>空網神事</h3><p class="meta">8月／沖待港（草原）</p>
+        <p>漁協が草原に網を投げる神事です。近年の成果は、手袋、回覧板、前市長の眼鏡などです。平成18年のみ「アジ 1」が記録されています。成果物は港の倉庫に保管され、翌年に海へ返される予定です。</p>
+        <p class="note">前市長の眼鏡は、本人の申し出により返却済みです。</p>
+      </article>
+      <article class="card">
+        <h3>船おろさず式</h3><p class="meta">新造船の完成時／造船所</p>
+        <p>新しい船が完成した際に行われる式典です。通常の進水式に相当しますが、水がないため船はおろされません。代わりに、船名の発表と、図書館・公民館・市営住宅のいずれとして使用するかの発表が行われます。</p>
+        <p class="note">次回は第三十二号船の完成時を予定しています。用途は市営住宅の見込みです。</p>
+      </article>
+      <article class="card">
+        <h3>沖待丼</h3><p class="meta">名物／喫茶満潮ほか</p>
+        <p>たれご飯の丼です。具は海の到着後に載ります。注文すると引換券が発行され、具の引換えに期限はありません。祖父母の代の引換券を持参される方もいます。有効です。</p>
+        <p class="note">たれは各店で異なります。具の内容は、到着後の漁獲により決まります。</p>
+      </article>
+      <article class="card">
+        <h3>待ち最中</h3><p class="meta">名物／みなと銀座・菓子店</p>
+        <p>皮と餡が別々に包装された最中です。「まだ合わさっていない」ことを表しています。食べる直前に、自分で合わせてください。合わせるタイミングは、食べる方の判断に委ねられています。</p>
+        <p class="note">お土産に適しています。日持ちは皮と餡で異なります。</p>
+      </article>
+      <article class="card">
+        <h3>朝市（くじ引き方式）</h3><p class="meta">毎週土曜／みなと銀座</p>
+        <p>売る人と買う人が、毎回くじ引きで入れ替わる朝市です。当選したお客さまは店側に立ちます。野菜、ロープ、レンズの研磨体験などが出品されます。魚の出品はありません。</p>
+        <p class="note">くじは朝7時に商店街入口で引けます。外れても買い物はできます。</p>
+      </article>
+    </div>
+    <div class="contact-box">
+      <div class="cb-head">このページに関するお問い合わせ</div>
+      <div class="cb-body"><span>観光文化課（市役所2階）</span><span>電話：内線16</span></div>
+    </div>
+  </section>
+
+  <!-- 市政情報 -->
+  <section class="page view" id="cityhall" data-title="市役所案内｜沖待市公式ホームページ" aria-labelledby="cityhallH">
+    <p class="breadcrumb"><a href="#top">トップページ</a> ＞ 市政情報 ＞ 市役所案内</p>
+    <h2 id="cityhallH">市役所案内</h2>
+    <p class="page-meta"><span>更新日：2026年12月5日</span><span>ページ番号：5001</span><span>担当：総務課</span></p>
+    <nav class="toc" aria-label="目次">
+      <p class="toc-ttl">目次</p>
+      <ul>
+        <li><a href="#mayor">市長あいさつ</a></li>
+        <li><a href="#floors">庁舎のご案内</a></li>
+        <li><a href="#ordinance">本市の主な条例</a></li>
+        <li><a href="#minutes">市議会議事録（抜粋）</a></li>
+      </ul>
+    </nav>
+    <figure class="photo">
+      <img src="assets/asset-18.webp" alt="沖待市役所本庁舎。市旗が掲げられ、東を向いた船員の像が立っている。奥の丘に灯台が見える。" />
+      <figcaption>沖待市役所本庁舎（令和8年撮影）。像は東を向いています。職員も、ときどき東を向きます。</figcaption>
+    </figure>
+    <div class="two">
+      <div class="prose">
+        <h3 class="subhead" id="mayor" style="margin-top:0">市長あいさつ</h3>
+        <p>沖待市長の望月渚です。本市は、海の到着を待って約400年になります。長いと思われるかもしれません。しかし、港は整い、船は31隻を数え、市民の皆さまの暮らしは、ここに確かにあります。</p>
+        <p>市政の基本は「おおむね順調」であることです。海が来る日まで、そして来た日の後も、市民の皆さまが安心して暮らせるまちづくりを進めてまいります。なお、海までの距離は現在111kmです。引き続き、よろしくお願いいたします。</p>
+        <p style="text-align:right">沖待市長　望月　渚</p>
+      </div>
+      <div>
+        <h3 class="subhead" id="floors" style="margin-top:0">庁舎のご案内</h3>
+        <dl class="rows">
+          <div class="row"><dt>開庁時間</dt><dd>平日8時30分から17時15分まで<br /><small>海が見えた場合は、時間外でも守衛室で届出を受け付けます。</small></dd></div>
+          <div class="row"><dt>1階</dt><dd>総合案内、市民課（転入・転出・泳力申告）、税務課、環境課（ごみ・漂着物）</dd></div>
+          <div class="row"><dt>2階</dt><dd>海待ち課（遅延証明・到着届出・待ち方推進係）、港湾整備課、漁政課</dd></div>
+          <div class="row"><dt>3階</dt><dd>水平線保全室、議会事務局、市史編さん室<br /><small>市史編さん室では、虫食い文書の復元作業を公開しています。</small></dd></div>
+          <div class="row"><dt>所在地</dt><dd>沖待市港町1番地の1<br /><small>電話は内線でご案内しています。代表は内線10です。</small></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <h3 class="subhead" id="ordinance">本市の主な条例</h3>
+    <div class="cards">
+      <article class="card">
+        <h3>海を悪く言わない条例</h3><p class="meta">昭和52年制定</p>
+        <p>海に対して悪口を言うことを禁じる条例です。違反した方は、東を向いて一礼していただきます。なお、「遅い」という表現は、事実の指摘であるため対象外です。</p>
+      </article>
+      <article class="card">
+        <h3>水平線保全条例</h3><p class="meta">平成9年制定</p>
+        <p>市東部では、高さ12mを超える建築物を建てることができません。海が到着した際、水平線が見えるようにするためです。既存の山については、所有者と協議中です。</p>
+      </article>
+      <article class="card">
+        <h3>貝殻持込み禁止条例</h3><p class="meta">昭和63年制定</p>
+        <p>市内への貝殻の持ち込みを禁止しています。海に誤解を与えるためです。修学旅行のお土産などで持ち込まれた場合は、市役所でお預かりし、海の到着後に返却します。</p>
+      </article>
+    </div>
+
+    <figure class="photo">
+      <img src="assets/asset-19.webp" alt="市役所の会議室。机と椅子が並び、ホワイトボードと時計がある。人は写っていない。" style="aspect-ratio:16/7.5" />
+      <figcaption>市役所3階・第1会議室（令和8年撮影）。市の魚選定委員会もここで開かれています。</figcaption>
+    </figure>
+    <h3 class="subhead" id="minutes">市議会議事録（抜粋）</h3>
+    <p class="lead">湯境地区との合併協定により、市営銭湯「潮湯」の湯温は市議会の議決で決まります。以下は12月定例会の審議の抜粋です。</p>
+    <details class="minutes">
+      <summary>12月定例会　議案第14号「市営銭湯の湯温について」</summary>
+      <div class="ans">
+        <p><b>議長</b>　議案第14号、市営銭湯「潮湯」の来年度の湯温について、保健課長より説明を求めます。</p>
+        <p><b>保健課長</b>　今年度の湯温42.5℃を、来年度も維持する案でございます。利用者アンケートでは「ちょうどよい」が68％、「海が来たらもっと熱く」が21％でした。</p>
+        <p><b>議員（湯境地区選出）</b>　想定海水温は年々上がっております。43℃への変更を求めます。湯境の湯は、もっと熱くできるはずです。</p>
+        <p><b>議員（港町選出）</b>　想定海水温の根拠をお示しください。海はまだ来ておりません。</p>
+        <p><b>保健課長</b>　根拠は、潮位計の数値の上昇傾向でございます。現在11cmを示しております。</p>
+        <p><b>議長</b>　潮位計の件は、現在点検中と聞いております。採決いたします。43℃案に賛成の方、挙手願います。……賛成少数。よって来年度の湯温は42.5℃と議決いたしました。なお、海が到着した場合は、臨時議会を招集いたします。</p>
+      </div>
+    </details>
+    <div class="contact-box">
+      <div class="cb-head">このページに関するお問い合わせ</div>
+      <div class="cb-body"><span>総務課（市役所3階）</span><span>電話：内線10</span><span>議会事務局：内線17</span></div>
+    </div>
+  </section>
+
+  <!-- アクセス・よくある質問 -->
+  <section class="page view" id="access" data-title="アクセス・よくある質問｜沖待市公式ホームページ" aria-labelledby="accessH">
+    <p class="breadcrumb"><a href="#top">トップページ</a> ＞ アクセス・施設案内</p>
+    <h2 id="accessH">アクセス・よくある質問</h2>
+    <p class="page-meta"><span>更新日：2026年12月12日</span><span>ページ番号：6001</span><span>担当：交通政策課</span></p>
+    <div class="two">
+      <div class="prose">
+        <h3 class="subhead" style="margin-top:0">交通のご案内</h3>
+        <p><b>鉄道</b>　沖待駅（1929年開業）。発車メロディは季節ごとに住民投票で決まります。今冬は「霧笛のワルツ」です。駅前からは、みなと銀座商店街を抜けて港町へ、徒歩約10分です。海までは、駅から111kmあります。</p>
+        <p><b>湯境橋について</b>　市東部の湯境地区へ渡る湯境橋は、橋の真ん中が旧湯境村との境界であり、現在の市境でもあります。橋を渡ると、天気が少し変わることがあります。東側では湿度が上がり、風に塩気と、かすかな硫黄の香りが混じる場合があります。原因は調査中です。傘は橋の両端で無料貸出しを行っています。返却はどちらの端でも構いません。</p>
+        <p><b>湯境地区</b>　1954年の合併で本市に加わった旧湯境村の地区です。温泉が湧いており、市営銭湯「潮湯」はこの湯を使っています。水は来ています。海ではありませんが、湯境地区の皆さまは、そのことを誇りにしています。</p>
+        <p><b>バス</b>　市内循環バス「なぎさ号」が、駅・市役所・港町・東山公園を結んでいます。終点は第一桟橋前です。その先は、徒歩で桟橋を進んでください。</p>
+        <p><b>お車でお越しの方へ</b>　市営駐車場（港町）は、船の係留施設を転用したものです。車止めの代わりに係船柱が立っていますので、ご注意ください。</p>
+      </div>
+      <div>
+        <h3 class="subhead" style="margin-top:0">駅発車メロディ住民投票（冬季）</h3>
+        <p class="lead">投票の結果、今冬の沖待駅の発車メロディは「霧笛のワルツ」に決まりました。駅で流れている音源を、そのままお聴きいただけます。次回投票は3月、窓口と郵送で受け付けます。</p>
+        <div class="melody-player">
+          <p class="mp-label">現在の発車メロディ（沖待駅）</p>
+          <p class="mp-title">霧笛のワルツ</p>
+          <p class="mp-desc">ピアノとオルゴールによる約20秒のインストゥルメンタルです。列車の発車に合わせ、ホームでお聴きください。</p>
+          <audio id="departureMelody" controls preload="metadata" src="assets/departure-melody.mp3">
+            お使いのブラウザでは音声を再生できません。<a href="assets/departure-melody.mp3">発車メロディの音声ファイル</a>からお聴きください。
+          </audio>
+          <p class="mp-credit">発車メロディ：Sunoで生成</p>
+        </div>
+        <div id="melodyList" aria-label="冬季・駅発車メロディ住民投票の結果">
+          <div class="melody">
+            <div class="info"><b>霧笛のワルツ<span class="winner">当選</span></b><span>作曲：市民公募。当選曲です。</span></div>
+            <div class="bar" role="img" aria-label="得票率38パーセント"><i style="width:38%"></i></div><span class="pct">38%</span>
+          </div>
+          <div class="melody">
+            <div class="info"><b>桟橋の朝</b><span>作曲：中学校吹奏楽部。</span></div>
+            <div class="bar" role="img" aria-label="得票率27パーセント"><i style="width:27%"></i></div><span class="pct">27%</span>
+          </div>
+          <div class="melody">
+            <div class="info"><b>ロープを編む歌</b><span>ロープ製造業の作業歌が原曲です。</span></div>
+            <div class="bar" role="img" aria-label="得票率21パーセント"><i style="width:21%"></i></div><span class="pct">21%</span>
+          </div>
+          <div class="melody">
+            <div class="info"><b>無音（海の音を待つ）</b><span>発車時刻に、駅全体で耳を澄まします。</span></div>
+            <div class="bar" role="img" aria-label="得票率14パーセント"><i style="width:14%"></i></div><span class="pct">14%</span>
+          </div>
+        </div>
+        <p style="font-size:14px; color:var(--sub); margin:10px 0 0">候補曲の試聴は、投票期間の終了に伴い終了しました。</p>
+      </div>
+    </div>
+
+    <h3 class="subhead" id="faq">よくある質問</h3>
+    <details>
+      <summary>海は本当に来るのですか。</summary>
+      <div class="ans"><p>来ないという連絡を受けておりません。市としては、到着を前提に行政を続けてまいります。</p></div>
+    </details>
+    <details>
+      <summary>海はいつ来るのですか。</summary>
+      <div class="ans"><p>測量師・汐見弥右衛門の文書の該当箇所が虫に食われており、時期は判読できません。市史編さん室で復元作業を続けています。判読でき次第、広報紙とこのページでお知らせします。</p></div>
+    </details>
+    <details>
+      <summary>泳げませんが、沖待市に住めますか。</summary>
+      <div class="ans"><p>住めます。転入届の泳力申告欄に「泳げない」とご記入ください。市営プールで毎月講習を行っています。なお、現在のところ、市内で泳ぐ必要が生じた事例はありません。</p></div>
+    </details>
+    <details>
+      <summary>船員として登録すると、どうなりますか。</summary>
+      <div class="ans"><p>年1回の講習（ロープワーク、信号旗、水平線の見方）への参加と、海が到着した際の優先乗船の権利が得られます。制服の貸与もあります。現在の登録者は2,310人です。</p></div>
+    </details>
+    <details>
+      <summary>旅行先で貝殻を拾い、持ち帰ってしまいました。</summary>
+      <div class="ans"><p>貝殻持込み禁止条例により、市役所海待ち課でお預かりします。海に誤解を与えるためです。お預かりした貝殻は、海の到着後に返却いたします。悪意のない持ち込みについては、東を向いて一礼いただければ結構です。</p></div>
+    </details>
+    <details>
+      <summary>みなと銀座の「丸波」は何のお店ですか。</summary>
+      <div class="ans"><p>商店会費は毎月納付されています。それ以上のことは、市でも把握していません。シャッターが開いた記録はありませんが、会費の納付が滞った記録もありません。</p></div>
+    </details>
+    <details>
+      <summary>潮位計が11cmを示しているのは、どういうことですか。</summary>
+      <div class="ans"><p>機器の点検を行っていますが、現時点で異常は確認されていません。市としては、数値をそのままお知らせし、経過を見守っています。東部地区の皆さまは、念のため長靴の所在をご確認ください。</p></div>
+    </details>
+    <div class="contact-box">
+      <div class="cb-head">このページに関するお問い合わせ</div>
+      <div class="cb-body"><span>交通政策課（市役所2階）</span><span>電話：内線18</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="fname">沖待市役所</p>
+        <p>沖待市港町1番地の1</p>
+        <p>開庁時間：平日8時30分から17時15分まで<br />（海が見えた場合は、時間外でも守衛室で受け付けます）</p>
+        <p>電話：代表 内線10</p>
+        <p>市役所から海までは106kmです。お越しの際は、東を向いてお進みください。</p>
+      </div>
+      <div>
+        <h3>組織一覧</h3>
+        <ul>
+          <li><a href="#kurashi">市民課・環境課（1階）</a></li>
+          <li><a href="#about">海待ち課（2階）</a></li>
+          <li><a href="#cityhall">港湾整備課・漁政課（2階）</a></li>
+          <li><a href="#history">市史編さん室（3階）</a></li>
+          <li><a href="#cityhall">議会事務局（3階）</a></li>
+          <li><a href="#library">市立図書館（第三十一号船）</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>分類から探す</h3>
+        <ul>
+          <li><a href="#kurashi">くらし・手続き</a></li>
+          <li><a href="#library">子育て・教育</a></li>
+          <li><a href="#onsen">健康・福祉</a></li>
+          <li><a href="#festival">観光・文化</a></li>
+          <li><a href="#shops">産業・しごと</a></li>
+          <li><a href="#cityhall">市政情報</a></li>
+          <li><a href="#about">海の受け入れ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>このサイトについて</h3>
+        <ul>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#news">お知らせ一覧</a></li>
+          <li><a href="#access">アクセス・施設案内</a></li>
+          <li><a href="#top">個人情報の取り扱い</a></li>
+          <li><a href="#top">ウェブアクセシビリティ方針</a></li>
+          <li><a href="#shops">広告掲載について</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="wrap">
+      <p>沖待市は架空の自治体です。本ページの市名・人名・団体名・数値はすべて創作であり、実在の自治体とは関係ありません。掲載写真は生成AIによるイメージです。</p>
+      <p>海の到着に関する情報は、到着し次第更新します。Copyright © Okimachi City. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" type="button" id="toTop" aria-label="ページの先頭へ戻る">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 閲覧支援・言語パネル */
+  var supportPanel = document.getElementById("supportPanel");
+  var langPanel = document.getElementById("langPanel");
+  var supportToggle = document.getElementById("supportToggle");
+  var langToggle = document.getElementById("langToggle");
+  function togglePanel(panel, btn, other, otherBtn){
+    var open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    other.hidden = true;
+    otherBtn.setAttribute("aria-expanded", "false");
+  }
+  supportToggle.addEventListener("click", function(){ togglePanel(supportPanel, supportToggle, langPanel, langToggle); });
+  langToggle.addEventListener("click", function(){ togglePanel(langPanel, langToggle, supportPanel, supportToggle); });
+
+  function segGroup(attr, apply){
+    var btns = document.querySelectorAll("[" + attr + "]");
+    btns.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        btns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+        btn.setAttribute("aria-pressed","true");
+        apply(btn.getAttribute(attr));
+      });
+    });
+  }
+  segGroup("data-fontsize", function(v){ document.documentElement.style.setProperty("--fs", v + "px"); });
+  segGroup("data-lineheight", function(v){ document.body.classList.toggle("wide-line", v === "wide"); });
+  segGroup("data-contrast", function(v){ document.body.classList.toggle("contrast", v === "high"); });
+
+  /* サイト内検索 */
+  var index = [
+    {t:"転入・転出の届出（泳力申告欄）", c:"くらし・手続き", h:"#tennyu", k:"転入 転出 住民票 引越し 泳力 届出"},
+    {t:"海の遅延証明書の発行", c:"くらし・手続き", h:"#shoumei", k:"遅延証明書 証明書 海 遅延 手数料"},
+    {t:"ごみ・漂着物の収集", c:"くらし・手続き", h:"#gomi", k:"ごみ 分別 漂着物 収集 資源 貝殻"},
+    {t:"地区別・収集日カレンダー", c:"くらし・手続き", h:"#districtPanel", k:"ごみ 収集日 カレンダー 地区 分別"},
+    {t:"海が見えた場合の届出", c:"海の受け入れ", h:"#todoke", k:"海 見えた 届出 届出書 方角"},
+    {t:"市立図書館（第三十一号船）", c:"子育て・教育", h:"#library", k:"図書館 本 返却ポスト 船 施設"},
+    {t:"市営銭湯「潮湯」", c:"健康・福祉", h:"#onsen", k:"銭湯 温泉 湯温 潮湯 健康"},
+    {t:"東山公園ベンチ予約・抽選", c:"くらし・手続き", h:"#bench", k:"ベンチ 予約 抽選 公園 東山"},
+    {t:"休日当番医・今日の沖待", c:"健康・福祉", h:"#todayH", k:"休日当番医 病院 診療所 天気 潮位"},
+    {t:"市の紹介（海の受け入れ）", c:"海の受け入れ", h:"#about", k:"市 紹介 概要 人口 海 未着 港 灯台"},
+    {t:"市の歴史（1612年から）", c:"海の受け入れ", h:"#history", k:"歴史 測量師 汐見 防波堤 平成18年"},
+    {t:"みなと銀座商店街", c:"産業・しごと", h:"#shops", k:"商店街 店 看板交換日 喫茶満潮 丸波 朝市"},
+    {t:"祭りと名物", c:"観光・文化", h:"#festival", k:"祭り お出迎え祭 空網神事 沖待丼 名物 観光"},
+    {t:"市役所案内・市長あいさつ", c:"市政情報", h:"#cityhall", k:"市役所 市長 窓口 開庁時間 条例 議会"},
+    {t:"市議会議事録（湯温の審議）", c:"市政情報", h:"#minutes", k:"議会 議事録 湯温 銭湯 議決"},
+    {t:"アクセス・交通のご案内", c:"アクセス", h:"#access", k:"アクセス 駅 バス 湯境橋 交通 駐車場"},
+    {t:"駅発車メロディ住民投票", c:"アクセス", h:"#access", k:"発車メロディ 駅 投票 霧笛のワルツ"},
+    {t:"よくある質問", c:"アクセス", h:"#faq", k:"質問 FAQ 泳げない 船員 貝殻 潮位計"},
+    {t:"お知らせ一覧", c:"市政情報", h:"#news", k:"お知らせ 新着 募集 イベント 入札"}
+  ];
+  var searchInput = document.getElementById("searchInput");
+  var searchResults = document.getElementById("searchResults");
+  function runSearch(q){
+    q = (q || "").trim();
+    if (!q){ searchResults.innerHTML = ""; return; }
+    var hits = index.filter(function(it){
+      return it.t.indexOf(q) !== -1 || it.k.indexOf(q) !== -1 || it.c.indexOf(q) !== -1;
+    });
+    if (!hits.length){
+      searchResults.innerHTML = '<p class="none">「' + q.replace(/[<>&"]/g,"") + '」に該当する情報は見つかりませんでした。市役所1階・総合案内（内線10）へお問い合わせください。</p>';
+      return;
+    }
+    searchResults.innerHTML = "<ul>" + hits.map(function(it){
+      return '<li><a href="' + it.h + '">' + it.t + '<span class="cat">' + it.c + "</span></a></li>";
+    }).join("") + "</ul>";
+  }
+  document.getElementById("searchForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    runSearch(searchInput.value);
+  });
+  document.querySelectorAll("[data-keyword]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      searchInput.value = btn.getAttribute("data-keyword");
+      runSearch(searchInput.value);
+    });
+  });
+  document.getElementById("searchToggle").addEventListener("click", function(){
+    if (currentView && currentView.id !== "view-top") {
+      location.hash = "searchH";
+    } else {
+      document.getElementById("searchH").scrollIntoView({behavior:"smooth", block:"start"});
+    }
+    setTimeout(function(){ searchInput.focus({preventScroll:true}); }, 450);
+  });
+
+  /* 今日の沖待 */
+  var now = new Date();
+  var youbi = ["日","月","火","水","木","金","土"][now.getDay()];
+  document.getElementById("todayDate").textContent =
+    now.getFullYear() + "年" + (now.getMonth()+1) + "月" + now.getDate() + "日（" + youbi + "）現在";
+  var seed = now.getFullYear()*372 + (now.getMonth()+1)*31 + now.getDate();
+  function pick(arr){ return arr[seed % arr.length]; }
+  document.getElementById("weatherV").textContent = pick(["晴れ","晴れ時々くもり","くもり","くもり時々晴れ","晴れ（東部は塩気あり）"]);
+  document.getElementById("tideTime").textContent = pick(["15時40分ごろ","16時25分ごろ","17時10分ごろ","14時55分ごろ","18時05分ごろ","店主不在のため未定"]);
+  document.getElementById("waitTip").textContent = pick([
+    "東を向いて、深呼吸を三回",
+    "長靴の所在を確認する",
+    "沖待丼の引換券を確かめる",
+    "水平線の見方を復習する",
+    "桟橋を先端まで歩いてみる",
+    "今日は待たずに、暮らす"
+  ]);
+
+  /* 絞り込み（お知らせ・店舗） */
+  function setupFilter(btnAttr, itemSelector, catAttr){
+    var btns = document.querySelectorAll("[" + btnAttr + "]");
+    btns.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        btns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+        btn.setAttribute("aria-pressed","true");
+        var v = btn.getAttribute(btnAttr);
+        document.querySelectorAll(itemSelector).forEach(function(item){
+          item.hidden = !(v === "all" || item.getAttribute(catAttr) === v);
+        });
+      });
+    });
+  }
+  setupFilter("data-newsfilter", "#newsList li", "data-cat");
+  setupFilter("data-shopfilter", "#shopCards .card", "data-shopcat");
+
+  /* 収集日カレンダー */
+  var districts = {
+    minato: [["燃えるごみ","月曜・木曜"],["燃えないごみ","第2・第4火曜"],["資源ごみ","金曜"],["漂着物","第3水曜（該当物がなくても収集車は回ります）"]],
+    higashi: [["燃えるごみ","火曜・金曜"],["燃えないごみ","第1・第3月曜"],["資源ごみ","水曜"],["漂着物","第3水曜（防波堤の出入口付近は、念のため長靴でお出しください）"]],
+    yama: [["燃えるごみ","水曜・土曜"],["燃えないごみ","第2・第4木曜"],["資源ごみ","月曜"],["漂着物","第3水曜（山側に海は来ない約束ですが、収集は行います）"]],
+    eki: [["燃えるごみ","月曜・木曜"],["燃えないごみ","第1・第3火曜"],["資源ごみ","土曜"],["漂着物","第3水曜（駅前ロータリーは収集車が旋回します）"]]
+  };
+  var districtRows = document.getElementById("districtRows");
+  function renderDistrict(key){
+    districtRows.innerHTML = districts[key].map(function(r){
+      return '<div class="row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>';
+    }).join("");
+  }
+  renderDistrict("minato");
+  document.querySelectorAll("[data-district]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("[data-district]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      renderDistrict(btn.getAttribute("data-district"));
+    });
+  });
+
+  /* ベンチ空き状況 */
+  var benches = [
+    {id:"A-1", row:"最前列", taken:true},  {id:"A-2", row:"最前列", taken:false},
+    {id:"A-3", row:"最前列", taken:true},  {id:"A-4", row:"最前列", taken:false},
+    {id:"B-1", row:"二列目", taken:false}, {id:"B-2", row:"二列目", taken:true},
+    {id:"B-3", row:"二列目", taken:false}, {id:"B-4", row:"二列目", taken:false},
+    {id:"C-1", row:"三列目", taken:false}, {id:"C-2", row:"三列目", taken:false},
+    {id:"C-3", row:"三列目", taken:true},  {id:"C-4", row:"三列目", taken:false}
+  ];
+  var benchGrid = document.getElementById("benchGrid");
+  var benchInfo = document.getElementById("benchInfo");
+  benches.forEach(function(b){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bench" + (b.taken ? " taken" : "");
+    btn.setAttribute("aria-pressed","false");
+    btn.innerHTML = b.id + "<small>" + (b.taken ? "予約済" : "空き") + "</small>";
+    btn.addEventListener("click", function(){
+      benchGrid.querySelectorAll(".bench").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      benchInfo.textContent = b.taken
+        ? b.id + "（" + b.row + "）は本日、予約が入っています。予約者は海の到着を待つため、終日利用される予定です。"
+        : b.id + "（" + b.row + "）は空いています。" + (b.row === "最前列"
+            ? "到着の瞬間を最初に目撃できる位置とされています。予約は市役所窓口・電話（内線12）で受け付けています。"
+            : "眺望は最前列に譲りますが、木陰があり、長く待つのに適しています。予約は市役所窓口・電話（内線12）で受け付けています。");
+    });
+    benchGrid.appendChild(btn);
+  });
+  document.getElementById("benchDraw").addEventListener("click", function(){
+    var front = benches.filter(function(b){ return b.row === "最前列"; });
+    var won = front[Math.floor(Math.random() * front.length)];
+    document.getElementById("benchDrawResult").textContent =
+      "試し抽選の結果：" + won.id + " に当選しました。正式な抽選は毎月10日、市役所ロビーで行います。";
+  });
+
+  /* 届出書の作成 */
+  var todokeDoc = document.getElementById("todokeDoc");
+  var todokeCopied = document.getElementById("todokeCopied");
+  document.getElementById("todokeMake").addEventListener("click", function(){
+    var dir = document.getElementById("todokeDir").value;
+    var feel = document.getElementById("todokeFeel").value.trim() || "（記入なし）";
+    todokeCopied.textContent = "";
+    todokeDoc.textContent =
+      "海が見えた場合の届出書\n\n" +
+      "沖待市長　様\n\n" +
+      "本日、海が見えたため、条例に基づき届け出ます。\n\n" +
+      "見えた方角：" + dir + "\n" +
+      "そのときの気持ち：" + feel + "\n\n" +
+      now.getFullYear() + "年" + (now.getMonth()+1) + "月" + now.getDate() + "日\n" +
+      "届出者：沖待市民";
+  });
+  document.getElementById("todokeCopy").addEventListener("click", function(){
+    var text = todokeDoc.textContent;
+    function done(){ todokeCopied.textContent = "コピーしました。窓口へお持ちください。"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ todokeCopied.textContent = "コピーできませんでした。文面を選択してコピーしてください。"; });
+    } else {
+      todokeCopied.textContent = "文面を選択してコピーしてください。";
+    }
+  });
+
+  /* 歴史タブ */
+  document.querySelectorAll("[data-era]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("[data-era]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var key = btn.getAttribute("data-era");
+      document.querySelectorAll("[data-erapan]").forEach(function(p){
+        p.hidden = p.getAttribute("data-erapan") !== key;
+      });
+    });
+  });
+
+  /* このページは役に立ちましたか */
+  document.querySelectorAll("section.page .contact-box").forEach(function(box){
+    var fb = document.createElement("div");
+    fb.className = "feedback";
+    fb.innerHTML = "<p>このページは役に立ちましたか</p>" +
+      '<div class="fb-btns">' +
+      '<button type="button">役に立った</button>' +
+      '<button type="button">役に立たなかった</button>' +
+      '<button type="button">まだわからない</button>' +
+      "</div>";
+    box.parentNode.insertBefore(fb, box.nextSibling);
+    fb.querySelectorAll("button").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        fb.innerHTML = '<p class="fb-thanks">ご意見ありがとうございました。今後のページ改善の参考にいたします。海の到着に関するご意見は、海待ち課（内線11）でも受け付けています。</p>';
+      });
+    });
+  });
+  /* ページ遷移（トップ／下層ページを分けて表示。戻るボタン・直接リンク対応） */
+  var views = Array.prototype.slice.call(document.querySelectorAll(".view"));
+  var navHighlight = {about:"#about", history:"#about", kurashi:"#kurashi",
+                      shops:"#shops", festival:"#festival", cityhall:"#cityhall"};
+  var currentView = null;
+  function showView(view){
+    views.forEach(function(v){ v.classList.toggle("is-active", v === view); });
+    currentView = view;
+    document.title = view.getAttribute("data-title") || "沖待市公式ホームページ";
+    var href = navHighlight[view.id] || null;
+    document.querySelectorAll("nav.gnav a").forEach(function(a){
+      if (href && a.getAttribute("href") === href) a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  function scrollInstant(fn){
+    var de = document.documentElement, prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = "auto";
+    fn();
+    de.style.scrollBehavior = prev;
+  }
+  function route(initial){
+    var id = "";
+    try { id = decodeURIComponent((location.hash || "").slice(1)); } catch(e) { id = (location.hash || "").slice(1); }
+    var target = id ? document.getElementById(id) : null;
+    var view = (target && target.closest) ? target.closest(".view") : null;
+    if (!view) view = document.getElementById("view-top");
+    var changed = view !== currentView;
+    if (changed) showView(view);
+    var toAnchor = target && target !== view && id !== "top";
+    if (changed || initial) {
+      scrollInstant(function(){
+        if (toAnchor) target.scrollIntoView({block:"start"});
+        else window.scrollTo(0, 0);
+      });
+    } else if (toAnchor) {
+      target.scrollIntoView({behavior:"smooth", block:"start"});
+    } else {
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+    if (changed && !initial && !toAnchor && view.classList.contains("page")) {
+      var h = view.querySelector("h2");
+      if (h) { h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+    }
+  }
+  window.addEventListener("hashchange", function(){ route(false); });
+  route(true);
+
+  /* ページ下部の移動リンク */
+  document.querySelectorAll("section.page").forEach(function(sec){
+    var nav = document.createElement("nav");
+    nav.className = "page-nav";
+    nav.setAttribute("aria-label","ページ移動");
+    nav.innerHTML = '<a href="#top">← トップページへ戻る</a>' +
+      '<button type="button" class="page-top-btn">このページの先頭へ ↑</button>';
+    sec.appendChild(nav);
+    nav.querySelector("button").addEventListener("click", function(){
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+  document.getElementById("toTop").addEventListener("click", function(){
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+})();
+</script>
+</body>
+</html>
