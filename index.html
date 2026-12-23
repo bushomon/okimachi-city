@@ -436,12 +436,11 @@ details .ans p{margin:0 0 .7em}
 .keisai-card:hover{color:var(--text)}
 /* 丸波：意図的に空白に近い広告。ボタンに見えないよう角丸と中央揃えを外し、
    右端に縦書きの店名だけを置く紙面広告の佇まいにする（画像・説明は足さない）。
-   広告枠は左右には広げず、縦だけ他より高く取る（負マージンで上下を16pxずつ拡張）。
+   広告枠の高さは他と揃える（グリッドの stretch で同じ行の高さに合わせる）。
    周囲の縁は他より少し太く・濃くして、空白の枠として視認できるようにする */
 .keisai-card.keisai-blank{justify-content:flex-start; align-items:flex-end; border-radius:0; padding:28px 20px;
-  border:2px solid #AEBCC7; margin:-16px 0; min-height:152px}
-@media (max-width:900px){ .keisai-card.keisai-blank{margin:-8px 0} }
-@media (max-width:520px){ .keisai-card.keisai-blank{margin:0; min-height:200px} }
+  border:2px solid #AEBCC7}
+@media (max-width:520px){ .keisai-card.keisai-blank{min-height:200px} }
 .keisai-card.keisai-blank .keisai-name{writing-mode:vertical-rl; font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;
   font-size:20px; font-weight:600; color:var(--text); letter-spacing:.5em;
   border-left:1px solid var(--line); padding:2px 0 2px 14px}
