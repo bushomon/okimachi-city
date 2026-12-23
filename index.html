@@ -429,8 +429,13 @@ details .ans p{margin:0 0 .7em}
 .ad-banner{display:flex; flex-direction:column; justify-content:center; min-height:118px; border:1px solid var(--line); border-radius:4px; padding:16px 18px; text-decoration:none; color:var(--text); text-align:center; background:#fff}
 .ad-banner:hover{color:var(--text)}
 /* 丸波：意図的に空白に近い広告。ボタンに見えないよう角丸と中央揃えを外し、
-   右端に縦書きの店名だけを置く紙面広告の佇まいにする（画像・説明は足さない） */
-.ad-banner.ad-blank{justify-content:flex-start; align-items:flex-end; border-radius:0; padding:22px 20px}
+   右端に縦書きの店名だけを置く紙面広告の佇まいにする（画像・説明は足さない）。
+   広告枠は左右には広げず、縦だけ他より高く取る（負マージンで上下を16pxずつ拡張）。
+   周囲の縁は他より少し太く・濃くして、空白の枠として視認できるようにする */
+.ad-banner.ad-blank{justify-content:flex-start; align-items:flex-end; border-radius:0; padding:28px 20px;
+  border:2px solid #AEBCC7; margin:-16px 0; min-height:152px}
+@media (max-width:900px){ .ad-banner.ad-blank{margin:-8px 0} }
+@media (max-width:520px){ .ad-banner.ad-blank{margin:0; min-height:200px} }
 .ad-banner.ad-blank .ad-shop{writing-mode:vertical-rl; font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;
   font-size:20px; font-weight:600; color:var(--text); letter-spacing:.5em;
   border-left:1px solid var(--line); padding:2px 0 2px 14px}
@@ -511,25 +516,25 @@ details .ans p{margin:0 0 .7em}
 .ad-banner.ad-tokiwa{text-align:center; background:#171310; border:1px solid #8A6D2F; border-radius:0; color:#EFE3C8;
   font-family:"Shippori Mincho","Hiragino Mincho ProN",serif}
 .ad-tokiwa:hover{color:#EFE3C8}
-.tk-head{display:block; padding:22px 16px 0}
+.tk-head{display:block; padding:14px 16px 0}
 .tk-head .tk-en{display:block; font-size:11px; letter-spacing:.55em; text-indent:.55em; color:#C9A227}
-.tk-head .tk-shop{display:block; font-size:25px; font-weight:600; letter-spacing:.22em; text-indent:.22em; margin-top:8px}
-.tk-head .tk-cat{display:block; font-size:12px; letter-spacing:.5em; text-indent:.5em; color:#B8A67E; margin-top:6px}
-.tk-photo{display:block; margin:18px 26px 0; padding:5px; border:1px solid #8A6D2F; outline:1px solid rgba(201,162,39,.35); outline-offset:3px}
-.tk-photo img{width:100%; aspect-ratio:4/3; object-fit:cover}
-.tk-copy{display:block; padding:20px 18px 0}
-.tk-copy .tk-main{display:block; font-size:25px; font-weight:600; line-height:1.5; letter-spacing:.08em}
-.tk-copy .tk-main b{color:#E8C766; font-size:1.3em; font-weight:800}
-.tk-rule{display:flex; align-items:center; gap:10px; margin:14px 34px 0; color:#C9A227; font-size:10px}
+.tk-head .tk-shop{display:block; font-size:25px; font-weight:600; letter-spacing:.22em; text-indent:.22em; margin-top:5px}
+.tk-head .tk-cat{display:block; font-size:12px; letter-spacing:.5em; text-indent:.5em; color:#B8A67E; margin-top:4px}
+.tk-photo{display:block; margin:12px 26px 0; padding:5px; border:1px solid #8A6D2F; outline:1px solid rgba(201,162,39,.35); outline-offset:3px}
+.tk-photo img{width:100%; aspect-ratio:16/10; object-fit:cover}
+.tk-copy{display:block; padding:12px 14px 0}
+.tk-copy .tk-main{display:block; font-size:22px; font-weight:600; line-height:1.4; letter-spacing:.04em}
+.tk-copy .tk-main b{color:#E8C766; font-size:1.25em; font-weight:800}
+.tk-rule{display:flex; align-items:center; gap:10px; margin:9px 34px 0; color:#C9A227; font-size:10px}
 .tk-rule::before,.tk-rule::after{content:""; flex:1; border-top:1px solid rgba(201,162,39,.55)}
-.tk-copy .tk-sub{display:block; font-size:14.5px; letter-spacing:.14em; color:#D8C9A3; margin-top:12px}
-.tk-list{display:block; list-style:none; margin:16px 30px 0; padding:0; font-size:14px; letter-spacing:.1em}
-.tk-list li{padding:7px 0; border-bottom:1px solid rgba(201,162,39,.28)}
+.tk-copy .tk-sub{display:block; font-size:14.5px; letter-spacing:.14em; color:#D8C9A3; margin-top:8px}
+.tk-list{display:block; list-style:none; margin:11px 30px 0; padding:0; font-size:14px; letter-spacing:.1em}
+.tk-list li{padding:4px 0; border-bottom:1px solid rgba(201,162,39,.28)}
 .tk-list li:first-child{border-top:1px solid rgba(201,162,39,.28)}
-.tk-note{display:block; font-size:11.5px; color:#9C8C68; padding:12px 22px 0; flex:1; line-height:1.7}
-.tk-foot{display:block; font-size:12.5px; letter-spacing:.18em; color:#B8A67E; padding:12px 14px 0}
-.tk-cta{display:block; margin:14px auto 22px; border:1px solid #C9A227; color:#E8C766;
-  font-size:15px; letter-spacing:.2em; text-indent:.2em; padding:10px 30px}
+.tk-note{display:block; font-size:11.5px; color:#9C8C68; padding:8px 22px 0; flex:1; line-height:1.6}
+.tk-foot{display:block; font-size:11.5px; letter-spacing:.05em; color:#B8A67E; padding:8px 10px 0}
+.tk-cta{display:block; margin:10px auto 14px; border:1px solid #C9A227; color:#E8C766;
+  font-size:15px; letter-spacing:.2em; text-indent:.2em; padding:8px 30px}
 
 /* フッター手前の検索 */
 .site-search{margin-top:56px}
@@ -927,7 +932,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
           <img src="assets/asset-84f04306.svg" loading="eager" alt="ときわ時計店のショーケース。木の棚に壁掛け時計が並び、手前には腕時計が陳列されている。" />
         </span>
         <span class="tk-copy">
-          <span class="tk-main"><b>11分</b>、<br />遅れています</span>
+          <span class="tk-main"><b>11分</b>、遅れています</span>
           <span class="tk-rule" aria-hidden="true">◆</span>
           <span class="tk-sub">海の現地時間で営業中です</span>
         </span>
@@ -937,7 +942,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
           <li>故障ではありません</li>
         </ul>
         <span class="tk-note">※修理に出した時計も、11分遅れて戻ってきます。</span>
-        <span class="tk-foot">みなと銀座商店街内<br />10:00–18:00／木曜定休</span>
+        <span class="tk-foot">みなと銀座商店街内　10:00–18:00／木曜定休</span>
         <span class="tk-cta">修理のご相談は店頭へ</span>
       </a>
       <a class="ad-banner ad-blank" href="#shops" aria-label="丸波">
