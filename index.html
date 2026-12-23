@@ -428,7 +428,13 @@ details .ans p{margin:0 0 .7em}
 @media (max-width:520px){ .ad-grid{grid-template-columns:1fr} }
 .ad-banner{display:flex; flex-direction:column; justify-content:center; min-height:118px; border:1px solid var(--line); border-radius:4px; padding:16px 18px; text-decoration:none; color:var(--text); text-align:center; background:#fff}
 .ad-banner:hover{color:var(--text)}
-.ad-banner.ad-blank .ad-shop{font-size:21px; font-weight:700; color:var(--text); letter-spacing:.3em}
+/* 丸波：意図的に空白に近い広告。ボタンに見えないよう角丸と中央揃えを外し、
+   右端に縦書きの店名だけを置く紙面広告の佇まいにする（画像・説明は足さない） */
+.ad-banner.ad-blank{justify-content:flex-start; align-items:flex-end; border-radius:0; padding:22px 20px}
+.ad-banner.ad-blank .ad-shop{writing-mode:vertical-rl; font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;
+  font-size:20px; font-weight:600; color:var(--text); letter-spacing:.5em;
+  border-left:1px solid var(--line); padding:2px 0 2px 14px}
+.ad-banner.ad-blank:hover .ad-shop{color:var(--main)}
 .ad-banner.ad-real{position:relative; padding:0; overflow:hidden; justify-content:flex-start; text-align:left; line-height:1.45}
 
 /* ―― 鮮魚 魚待：魚屋の手書き看板・のれん・値札。紺×朱×生成り、筆文字 ―― */
@@ -1055,7 +1061,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
     </dl>
     <div class="prose">
       <p>沖待市は、山に囲まれた高原の盆地に位置する市です。本市には港があり、灯台があり、漁業協同組合があります。これは約400年前、旅の測量師が「東から、ここに海が来る」と告げて去ったことに始まります（詳しくは<a href="#history">市の歴史</a>をご覧ください）。</p>
-      <p>海が来る時期については、測量師の残した文書の該当箇所が虫に食われており、判読できません。市はこの状態を「未着」と呼び、到着に備えた行政を続けています。港は整備され、防波堤は完成し、船舶は31隻建造されました。完成した船は順次、図書館・公民館・市営住宅として使用されています。海が到着した際には、本来の用途に戻す予定です。</p>
+      <p>海が到着する時期については、測量師の残した文書の該当箇所が虫に食われており、判読できません。市はこの状態を「未着」と呼び、到着に備えた行政を続けています。港は整備され、防波堤は完成し、船舶は31隻建造されました。完成した船は順次、図書館・公民館・市営住宅として使用されています。海が到着した際には、本来の用途に戻す予定です。</p>
       <p>産業は、造船、ロープ製造、灯台用レンズの研磨、そして高原野菜です。特にロープとレンズは品質の高さで知られ、海のある自治体からも注文を受けています。漁獲量は長年0.0キロでしたが、平成18年度に0.3キロと記録されました。翌年度以降は再び0.0キロです。内訳は精査中です。</p>
       <p>市民の暮らしは、ほかの内陸の市と大きく変わりません。待つことは、本市では特別なことではなく、日常の手続きの一部です。</p>
     </div>
@@ -1081,7 +1087,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
       <div class="row"><dt>市の魚</dt><dd>選定中 <small>（昭和46年から選定委員会を設置しています。候補はアジ、サバ、その他）</small></dd></div>
       <div class="row"><dt>市の花</dt><dd>ハマナス <small>（毎年植えています。定着は今後の課題です）</small></dd></div>
       <div class="row"><dt>市の木</dt><dd>クロマツ <small>（防風・防潮のため、東部に約4,000本が植えられています）</small></dd></div>
-      <div class="row"><dt>姉妹都市</dt><dd>沿岸部の3市と提携しています <small>（いずれも「海が着いたら真っ先に知らせる」協定を結んでいます）</small></dd></div>
+      <div class="row"><dt>姉妹都市</dt><dd>沿岸部の3市と提携しています <small>（いずれも「海が到着したら真っ先に知らせる」協定を結んでいます）</small></dd></div>
       <div class="row"><dt>市章</dt><dd>月と波を図案化したものです <small>（波は、到着後の姿を表しています）</small></dd></div>
     </dl>
     <h3 class="subhead" id="about-stats">市の統計</h3>
@@ -1274,7 +1280,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
           <div><dt>最前列</dt><dd>抽選制（毎月1日から7日まで申込み、10日に公開抽選）</dd></div>
           <div><dt>二・三列目</dt><dd>先着予約制</dd></div>
           <div><dt>受付</dt><dd>市役所窓口・電話（内線12）</dd></div>
-          <div><dt>向き</dt><dd>すべて東向き（海の来る方角）</dd></div>
+          <div><dt>向き</dt><dd>すべて東向き（海が到着する方角）</dd></div>
         </dl>
         <p>東山公園のベンチは、すべて東を向いて並んでおり、予約・抽選制です。最前列は眺望がよく、到着の瞬間を最初に目撃できる位置とされています。本日の空き状況は<a href="#bench">東山公園ベンチ空き状況</a>をご覧ください。なお、海が到着した場合、その日の予約はすべて無効となります。</p>
       </article>
@@ -1289,7 +1295,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
       </figure>
       <div class="benchwrap">
         <div class="benchfield">
-          <div class="east">東　→　海の来る方角</div>
+          <div class="east">東　→　海が到着する方角</div>
           <div class="benchgrid" id="benchGrid"></div>
         </div>
         <div>
@@ -1417,7 +1423,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
 
     <article class="era-panel" data-erapan="origin">
       <h3>測量師の言葉</h3><p class="years">1612年（慶長17年）から</p>
-      <p>1612年、旅の測量師・汐見弥右衛門がこの盆地を訪れ、三泊のあいだ土地を測り、「ここに海が来る」と告げて出立しました。海がいつ来るかは、彼が宿に残した文書に記されていたとされますが、該当箇所は虫に食われており、現在も判読できません。</p>
+      <p>1612年、旅の測量師・汐見弥右衛門がこの盆地を訪れ、三泊のあいだ土地を測り、「ここに海が来る」と告げて出立しました。海がいつ到着するかは、彼が宿に残した文書に記されていたとされますが、該当箇所は虫に食われており、現在も判読できません。</p>
       <p>なお、宿代三泊分は市の台帳上、現在も未払いです。宿の主人は「海が来たら払いに来る約束だった」と証言を残しています。市ではこの未払いを、市の負債ではなく、約束として引き継いでいます。</p>
       <ul class="era-list">
         <li><b>1612年</b><span>汐見弥右衛門が来訪。「ここに海が来る」と告げて出立。宿代三泊分は市の台帳上、現在も未払い。</span></li>
@@ -1440,7 +1446,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
     <article class="era-panel" data-erapan="rail" hidden>
       <h3>鉄道と、海水浴客</h3><p class="years">1921年から1954年まで</p>
       <p>1929年、鉄道が開通し沖待駅ができました。駅名と「港町」の地名から海水浴場があると誤解した行楽客が、その夏、多数来訪しました。村は急きょ、草原にパラソルを並べて対応しました。来訪者の多くは「思っていたのと違うが、悪くない」と述べたと記録されています。</p>
-      <p>1954年、周辺の町村と合併し、市制が施行されました。合併の条件のひとつは「海は山側に来ないこと」でした。山側の町村が、水没への不安から求めたものです。市はこの条件を受け入れ、海は東から来るものとして、東部の整備を進めています。なお、東部の湯境村との合併に際しては、湯境橋の中央を旧村境として残すこと、温泉の湯温は市議会で決めることが、合併協定に明記されました。いずれも現在まで守られています。</p>
+      <p>1954年、周辺の町村と合併し、市制が施行されました。合併の条件のひとつは「海は山側に来ないこと」でした。山側の町村が、水没への不安から求めたものです。市はこの条件を受け入れ、海は東から到着するものとして、東部の整備を進めています。なお、東部の湯境村との合併に際しては、湯境橋の中央を旧村境として残すこと、温泉の湯温は市議会で決めることが、合併協定に明記されました。いずれも現在まで守られています。</p>
       <ul class="era-list">
         <li><b>1921年</b><span>灯台守の日誌が「異状なし」の記録1万日に達する。</span></li>
         <li><b>1929年</b><span>鉄道開通。海水浴客が誤って多数来訪。草原にパラソルを設置して対応。</span></li>
@@ -1450,7 +1456,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
 
     <article class="era-panel" id="history-delay" data-erapan="delay" hidden>
       <h3>遅延証明と、防波堤</h3><p class="years">1963年から1988年まで</p>
-      <p>1971年、市は初めて「海の到着予定年」を発表しました。根拠は、文書の虫食い部分の推定復元によるものでした。予定年が過ぎても海は来ず、市は責任の所在を明らかにするため、「海の遅延証明書」の発行を開始しました。証明書は現在も発行されています。</p>
+      <p>1971年、市は初めて「海の到着予定年」を発表しました。根拠は、文書の虫食い部分の推定復元によるものでした。予定年が過ぎても海は到着せず、市は責任の所在を明らかにするため、「海の遅延証明書」の発行を開始しました。証明書は現在も発行されています。</p>
       <p>1988年、防波堤が完成しました。しかし完成直後、「このままでは海が入れない」という市民の指摘を受け、中央部40mが撤去されました。防波堤は現在も、中央が開いた形で立っています。市の説明は「出入口」です。</p>
       <blockquote class="voice">
         <p>「来ると言われた年は、みんな弁当を持って桟橋に行きました。来なかったので、弁当を食べて帰りました。いい日でしたよ」</p>
@@ -1517,7 +1523,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
     <div class="cards">
       <article class="card">
         <h3>お出迎え祭</h3><p class="meta">海の日／第一桟橋</p>
-        <p>本市最大の祭りです。正装した市民が桟橋に並び、東を向いて1時間、海の到着を待ちます。1時間後、市長が「本年は見送り」と宣言し、祭りは終わります。屋台は出ます。花火も上がります。雨天の場合は「海が近づいている可能性がある」として、規模を拡大して実施します。</p>
+        <p>本市最大の祭りです。正装した市民が桟橋に並び、東を向いて1時間、海の到着を待ちます。1時間後、市長が「本年は見送り」と宣言し、祭りは終わります。屋台は出ます。花火も上がります。雨天の場合は「海の到着が近づいている可能性がある」として、規模を拡大して実施します。</p>
       </article>
       <article class="card">
         <h3>空網神事</h3><p class="meta">8月／沖待港（草原）</p>
@@ -1619,7 +1625,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
     <div class="prose">
       <p>海の受け入れに関する事務は、市役所2階の海待ち課（内線11）が担当しています。遅延証明書の発行、海が見えた場合の届出、船員登録の受付を行っています。</p>
       <p>第一桟橋先端の潮位計は、定期的に点検を行っています。現在11cmを示していますが、機器の点検を続けており、異常は確認されていません。数値のみで到着を判断することはありません。</p>
-      <p>沿岸部の姉妹都市3市とは、「海が着いたら真っ先に知らせる」協定を交わしています。3市とも、海はすでに到着しています。</p>
+      <p>沿岸部の姉妹都市3市とは、「海が到着したら真っ先に知らせる」協定を交わしています。3市とも、海はすでに到着しています。</p>
     </div>
 
     <h3 class="subhead" id="umi-related">関連ページ</h3>
@@ -1679,7 +1685,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
       <p>届出書には、見えた方角と、そのときの気持ちを記入する欄があります。</p>
     </div>
     <dl class="rows">
-      <div class="row"><dt>見えた方角</dt><dd>東（通常の到着方角）、東南東、北東、真上（念のため）、分からない、から選んでください。海は東から来るとされていますが、方角が異なる場合も、そのまま記入してください。</dd></div>
+      <div class="row"><dt>見えた方角</dt><dd>東（通常の到着方角）、東南東、北東、真上（念のため）、分からない、から選んでください。海は東から到着するとされていますが、方角が異なる場合も、そのまま記入してください。</dd></div>
       <div class="row"><dt>そのときの気持ち</dt><dd>任意の欄です。統計のため、できるだけご記入ください。内容は、個人が特定されない形で集計しています。令和7年度に最も多かったのは「まだ何とも言えない」でした。</dd></div>
       <div class="row"><dt>記入例</dt><dd>見えた方角：東／そのときの気持ち：ついに来たと思い、正座しました</dd></div>
     </dl>
@@ -1903,14 +1909,14 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
       <div class="prose">
         <h3 class="subhead" id="mayor" style="margin-top:0">市長あいさつ</h3>
         <p>沖待市長の磯部剛一郎です。本市は、海の到着を待って約400年になります。港は整い、船は31隻を数え、市民の皆さまの暮らしは、ここに確かにあります。</p>
-        <p>市政の基本は「おおむね順調」であることです。海が来る日まで、そして来た日の後も、市民の皆さまが安心して暮らせるまちづくりを進めてまいります。なお、海までの距離は就任時111kmでした。引き続き、よろしくお願いいたします。</p>
+        <p>市政の基本は「おおむね順調」であることです。海が到着する日まで、そして到着した日の後も、市民の皆さまが安心して暮らせるまちづくりを進めてまいります。なお、海までの距離は就任時111kmでした。引き続き、よろしくお願いいたします。</p>
         <p style="text-align:right">沖待市長　磯部　剛一郎</p>
       </div>
       <div>
         <h3 class="subhead" id="floors" style="margin-top:0">庁舎のご案内</h3>
         <dl class="rows">
-          <div class="row"><dt>開庁時間</dt><dd>平日8時30分から17時15分まで<br /><small>海が見えた場合は、時間外でも守衛室で届出を受け付けます。</small></dd></div>
-          <div class="row"><dt>1階</dt><dd>総合案内、市民課（転入・転出・泳力申告）、税務課、環境課（ごみ・漂着物）、水道課</dd></div>
+          <div class="row"><dt>開庁時間</dt><dd>平日8時30分から17時15分まで<br /><small>※海の到着時は1階守衛室を常時開放します。</small></dd></div>
+          <div class="row"><dt>1階</dt><dd>総合案内、市民課（転入・転出・泳力申告）、税務課、環境課（ごみ・漂着物）、水道課、守衛室</dd></div>
           <div class="row"><dt>2階</dt><dd>海待ち課（遅延証明・到着届出・待ち方推進係）、港湾整備課、漁政課、産業振興課、観光文化課、交通政策課、公園緑地課</dd></div>
           <div class="row"><dt>3階</dt><dd>総務課、水平線保全室、議会事務局、市史編さん室<br /><small>市史編さん室では、虫食い文書の復元作業を公開しています。</small></dd></div>
           <div class="row"><dt>所在地</dt><dd>沖待市港町1番1号<br /><small>電話は内線でご案内しています。代表は内線10です。</small></dd></div>
@@ -1946,7 +1952,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
         <p><b>議長</b>　議案第14号、市営銭湯「潮湯」の来年度の湯温について、保健課長より説明を求めます。</p>
         <p><b>保健課長</b>　今年度の湯温42.5℃を、来年度も維持する案でございます。利用者アンケートでは「ちょうどよい」が68％、「海が来たらもっと熱く」が21％でした。</p>
         <p><b>議員（湯境地区選出）</b>　想定海水温は年々上がっております。43℃への変更を求めます。湯境の湯は、もっと熱くできるはずです。</p>
-        <p><b>議員（港町選出）</b>　想定海水温の根拠をお示しください。海はまだ来ておりません。</p>
+        <p><b>議員（港町選出）</b>　想定海水温の根拠をお示しください。海はまだ到着しておりません。</p>
         <p><b>保健課長</b>　根拠は、潮位計の数値の上昇傾向でございます。現在11cmを示しております。</p>
         <p><b>議長</b>　潮位計の件は、現在点検中と聞いております。採決いたします。43℃案に賛成の方、挙手願います。……賛成少数。よって来年度の湯温は42.5℃と議決いたしました。なお、海が到着した場合は、臨時議会を招集いたします。</p>
       </div>
@@ -2032,11 +2038,11 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
 
     <h3 class="subhead" id="faq">よくある質問</h3>
     <details>
-      <summary>海は本当に来るのですか。</summary>
-      <div class="ans"><p>来ないという連絡を受けておりません。市としては、到着を前提に行政を続けてまいります。</p></div>
+      <summary>海は本当に到着するのですか。</summary>
+      <div class="ans"><p>到着しないという連絡を受けておりません。市としては、到着を前提に行政を続けてまいります。</p></div>
     </details>
     <details>
-      <summary>海はいつ来るのですか。</summary>
+      <summary>海はいつ到着するのですか。</summary>
       <div class="ans"><p>測量師・汐見弥右衛門の文書の該当箇所が虫に食われており、時期は判読できません。市史編さん室で復元作業を続けています。判読でき次第、広報紙とこのページでお知らせします。</p></div>
     </details>
     <details id="suiei">
@@ -2185,7 +2191,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
     <p class="lead">お問い合わせは、担当課の窓口または電話（内線）で受け付けています。開庁時間は平日8時30分から17時15分までです。</p>
     <h3 class="subhead">よくあるお問い合わせの振り分け</h3>
     <dl class="rows">
-      <div class="row"><dt>海が見えた場合</dt><dd>海待ち課（内線11）。夜間・休日は守衛室で24時間受け付けます。</dd></div>
+      <div class="row"><dt>海が見えた場合の届出</dt><dd>海待ち課（内線11）。夜間・休日は守衛室で24時間受け付けます。</dd></div>
       <div class="row"><dt>丸波について</dt><dd>みなと銀座商店会へお問い合わせください。市では把握していません。</dd></div>
       <div class="row"><dt>海の到着に関するお問い合わせについて</dt><dd>『海はまだ到着していませんか』というお問い合わせを多くいただいております。海の到着状況は、毎朝8時30分に市役所前の掲示板と本ページでお知らせします。個別のお問い合わせへの回答は行っておりません。到着した場合は緊急情報でお知らせします。本日の状況：未着です。</dd></div>
     </dl>
@@ -2290,7 +2296,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
     <p class="page-meta"><span>更新日：2026年12月23日</span><span>ページ番号：8007　担当：総務課</span></p>
     <h3 class="subhead" style="margin-top:0">姉妹都市</h3>
     <div class="prose">
-      <p>沿岸部の3市と姉妹都市提携を結び、「海が着いたら真っ先に知らせる」協定を交わしています。3市とも、海はすでに到着しています。</p>
+      <p>沿岸部の3市と姉妹都市提携を結び、「海が到着したら真っ先に知らせる」協定を交わしています。3市とも、海はすでに到着しています。</p>
     </div>
     <h3 class="subhead">関係団体</h3>
     <ul class="policy-list">
@@ -2344,7 +2350,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
   <div class="wrap">
     <p class="fname">沖待市役所</p>
     <p>沖待市港町1番1号</p>
-    <p>開庁時間：平日8時30分から17時15分まで（海が見えた場合は、時間外でも守衛室で受け付けます）</p>
+    <p>開庁時間：平日8時30分から17時15分まで（※海の到着時は1階守衛室を常時開放します）</p>
     <p>電話：代表 内線10</p>
     <p>市役所から海までは106kmです（令和8年12月測定）。</p>
     <nav class="foot-links" aria-label="フッターメニュー">
@@ -2562,7 +2568,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
   var districts = {
     minato: [["燃えるごみ","月曜・木曜"],["燃えないごみ","第2・第4火曜"],["資源ごみ","金曜"],["漂着物","第3水曜（該当物がなくても収集車は回ります）"]],
     higashi: [["燃えるごみ","火曜・金曜"],["燃えないごみ","第1・第3月曜"],["資源ごみ","水曜"],["漂着物","第3水曜（防波堤の出入口付近は、念のため長靴でお出しください）"]],
-    yama: [["燃えるごみ","水曜・土曜"],["燃えないごみ","第2・第4木曜"],["資源ごみ","月曜"],["漂着物","第3水曜（山側に海は来ない約束ですが、収集は行います）"]],
+    yama: [["燃えるごみ","水曜・土曜"],["燃えないごみ","第2・第4木曜"],["資源ごみ","月曜"],["漂着物","第3水曜（海の有無に関わらず、収集は行います）"]],
     eki: [["燃えるごみ","月曜・木曜"],["燃えないごみ","第1・第3火曜"],["資源ごみ","土曜"],["漂着物","第3水曜（駅前ロータリーは収集車が旋回します）"]],
     yukyo: [["燃えるごみ","火曜・金曜"],["燃えないごみ","第2・第4月曜"],["資源ごみ","木曜"],["漂着物","第3水曜（湯境橋の中央付近は、橋の両側で収集します）"]]
   };
