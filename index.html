@@ -112,10 +112,13 @@ img{max-width:100%; display:block}
 .panel-close:hover{background:var(--pale)}
 [hidden]{display:none!important}
 
-/* グローバルナビ（9分類・クリックで小項目を開く） */
+/* グローバルナビ（トップ＋9分類・分類はクリックで小項目を開く） */
 nav.gnav{background:var(--main); position:relative; z-index:50}
-nav.gnav .wrap{display:grid; grid-template-columns:repeat(9,1fr); padding:0}
+nav.gnav .wrap{display:grid; grid-template-columns:.65fr repeat(9,1fr); padding:0}
 .gnav-utils{display:none}
+.gnav-top{color:#fff; font-weight:700; font-size:15px; text-align:center; text-decoration:none; padding:13px 4px; border-left:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; min-height:3.2rem; line-height:1.35}
+.gnav-top:hover{background:var(--main-dark); color:#fff}
+.gnav-top.is-current{box-shadow:inset 0 -4px 0 #fff}
 details.gnav-item{border:none; border-radius:0; margin:0; background:transparent}
 details.gnav-item>summary{color:#fff; font-weight:700; font-size:15px; text-align:center; padding:13px 4px; border-right:1px solid rgba(255,255,255,.25); display:flex; align-items:center; justify-content:center; gap:5px; min-height:3.2rem; line-height:1.35}
 details.gnav-item:first-of-type>summary{border-left:1px solid rgba(255,255,255,.25)}
@@ -131,11 +134,12 @@ details.gnav-item.sea>summary:hover,details.gnav-item.sea[open]>summary{backgrou
 .gnav-sub::before{content:attr(data-cat); font-weight:700; color:var(--main); font-size:17px; margin-right:18px}
 .gnav-sub a{display:block; color:var(--link); text-decoration:none; font-weight:700; font-size:15px; padding:9px 16px; border:1px solid var(--line); border-radius:4px; background:var(--pale2)}
 .gnav-sub a:hover{background:var(--pale); color:var(--main-dark); border-color:var(--main)}
-@media (max-width:900px){ details.gnav-item>summary{font-size:13.5px; padding:11px 2px} .gnav-sub{padding:14px 16px 16px} }
+@media (max-width:900px){ details.gnav-item>summary,.gnav-top{font-size:13.5px; padding:11px 2px} .gnav-sub{padding:14px 16px 16px} }
 @media (max-width:720px){
   nav.gnav .wrap{display:block; padding:0}
   .gnav-utils{display:grid; grid-template-columns:1fr 1fr; background:var(--pale2)}
   .gnav-utils a,.gnav-utils button{display:block; text-align:left; color:var(--main-dark); text-decoration:none; font-weight:700; font-size:14.5px; padding:12px 20px; border-bottom:1px solid var(--line); background:none; border-top:none; border-left:none; border-right:1px solid var(--line); min-height:3rem}
+  .gnav-top{justify-content:flex-start; text-align:left; padding:13px 20px; border-left:none; border-bottom:1px solid rgba(255,255,255,.25); font-size:15.5px}
   details.gnav-item>summary{justify-content:space-between; text-align:left; padding:13px 20px; border-right:none; border-bottom:1px solid rgba(255,255,255,.25); font-size:15.5px}
   details.gnav-item:first-of-type>summary{border-left:none}
   .gnav-sub{position:static; transform:none; width:auto; box-shadow:none; border:none; border-bottom:1px solid var(--line); padding:8px 12px 12px; display:block}
@@ -664,6 +668,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
       <a href="#faq">よくある質問</a>
       <button type="button" class="lang-toggle" aria-expanded="false" aria-controls="langPanel">Language</button>
     </div>
+    <a class="gnav-top" href="#top">トップ</a>
     <details class="gnav-item" data-catkey="shisei">
       <summary>市政情報</summary>
       <ul class="gnav-sub" data-cat="市政情報">
@@ -3059,6 +3064,13 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
     currentView = view;
     document.title = view.getAttribute("data-title") || "沖待市公式ホームページ";
     var cat = navHighlight[view.id] || null;
+    var gnavTop = document.querySelector(".gnav-top");
+    if (gnavTop){
+      var onTop = view.id === "view-top";
+      gnavTop.classList.toggle("is-current", onTop);
+      if (onTop) gnavTop.setAttribute("aria-current","page");
+      else gnavTop.removeAttribute("aria-current");
+    }
     document.querySelectorAll("details.gnav-item").forEach(function(d){
       var current = !!cat && d.getAttribute("data-catkey") === cat;
       d.classList.toggle("is-current", current);
@@ -3106,14 +3118,17 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
   }
   window.addEventListener("hashchange", function(){ route(false); });
   route(true);
-  /* 左上の市章・市名：どのページからでもトップページへ */
-  var brand = document.querySelector(".brand");
-  if (brand) brand.addEventListener("click", function(e){
+  /* 左上の市章・市名と分類メニューの「トップ」：どのページからでもトップページへ */
+  function goTop(e){
     e.preventDefault();
     showView(document.getElementById("view-top"));
     if (location.hash !== "#top") location.hash = "top";
     window.scrollTo({top:0, behavior:"smooth"});
-  });
+  }
+  var brand = document.querySelector(".brand");
+  if (brand) brand.addEventListener("click", goTop);
+  var gnavTopLink = document.querySelector(".gnav-top");
+  if (gnavTopLink) gnavTopLink.addEventListener("click", goTop);
 
   /* ページ下部の移動リンク */
   document.querySelectorAll("section.page").forEach(function(sec){
