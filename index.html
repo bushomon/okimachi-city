@@ -421,32 +421,34 @@ details .ans p{margin:0 0 .7em}
 .gov-links a:hover b{color:var(--accent)}
 .gov-links span{display:block; font-size:13.5px; color:var(--sub); margin-top:3px}
 
-/* 広告バナー：掲載店舗ごとに、業態の違う会社がそれぞれ作った広告として
+/* 広告バナー：クラス名・画像名に ad- を使わないこと（PCブラウザの広告ブロッカーの
+   汎用フィルタが .ad-banner 等を検知して丸ごと非表示にし、空白になるため keisai- と命名）。
+   掲載店舗ごとに、業態の違う会社がそれぞれ作った広告として
    レイアウト・配色・書体を全く変える（共通フォーマットにしない） */
-.ad-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; align-items:stretch}
-@media (max-width:900px){ .ad-grid{grid-template-columns:1fr 1fr} }
-@media (max-width:520px){ .ad-grid{grid-template-columns:1fr} }
-.ad-banner{display:flex; flex-direction:column; justify-content:center; min-height:118px; border:1px solid var(--line); border-radius:4px; padding:16px 18px; text-decoration:none; color:var(--text); text-align:center; background:#fff}
-.ad-banner:hover{color:var(--text)}
+.keisai-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; align-items:stretch}
+@media (max-width:900px){ .keisai-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:520px){ .keisai-grid{grid-template-columns:1fr} }
+.keisai-card{display:flex; flex-direction:column; justify-content:center; min-height:118px; border:1px solid var(--line); border-radius:4px; padding:16px 18px; text-decoration:none; color:var(--text); text-align:center; background:#fff}
+.keisai-card:hover{color:var(--text)}
 /* 丸波：意図的に空白に近い広告。ボタンに見えないよう角丸と中央揃えを外し、
    右端に縦書きの店名だけを置く紙面広告の佇まいにする（画像・説明は足さない）。
    広告枠は左右には広げず、縦だけ他より高く取る（負マージンで上下を16pxずつ拡張）。
    周囲の縁は他より少し太く・濃くして、空白の枠として視認できるようにする */
-.ad-banner.ad-blank{justify-content:flex-start; align-items:flex-end; border-radius:0; padding:28px 20px;
+.keisai-card.keisai-blank{justify-content:flex-start; align-items:flex-end; border-radius:0; padding:28px 20px;
   border:2px solid #AEBCC7; margin:-16px 0; min-height:152px}
-@media (max-width:900px){ .ad-banner.ad-blank{margin:-8px 0} }
-@media (max-width:520px){ .ad-banner.ad-blank{margin:0; min-height:200px} }
-.ad-banner.ad-blank .ad-shop{writing-mode:vertical-rl; font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;
+@media (max-width:900px){ .keisai-card.keisai-blank{margin:-8px 0} }
+@media (max-width:520px){ .keisai-card.keisai-blank{margin:0; min-height:200px} }
+.keisai-card.keisai-blank .keisai-name{writing-mode:vertical-rl; font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;
   font-size:20px; font-weight:600; color:var(--text); letter-spacing:.5em;
   border-left:1px solid var(--line); padding:2px 0 2px 14px}
-.ad-banner.ad-blank:hover .ad-shop{color:var(--main)}
-.ad-banner.ad-real{position:relative; padding:0; overflow:hidden; justify-content:flex-start; text-align:left; line-height:1.45}
+.keisai-card.keisai-blank:hover .keisai-name{color:var(--main)}
+.keisai-card.keisai-full{position:relative; padding:0; overflow:hidden; justify-content:flex-start; text-align:left; line-height:1.45}
 
 /* ―― 鮮魚 魚待：魚屋の手書き看板・のれん・値札。紺×朱×生成り、筆文字 ―― */
-.ad-uomachi{background:#FFF6DF repeating-linear-gradient(0deg,transparent 0 27px,rgba(27,63,99,.07) 27px 28px);
+.keisai-uomachi{background:#FFF6DF repeating-linear-gradient(0deg,transparent 0 27px,rgba(27,63,99,.07) 27px 28px);
   border:2px solid #173F63; border-radius:3px; box-shadow:4px 4px 0 #173F63;
   font-family:"Yuji Syuku","Hiragino Mincho ProN",serif}
-.ad-uomachi:hover{transform:rotate(-.4deg)}
+.keisai-uomachi:hover{transform:rotate(-.4deg)}
 .uo-noren{display:flex; align-items:center; justify-content:space-between; gap:8px;
   background:#173F63; color:#FFF6DF; padding:12px 14px 16px;
   -webkit-mask:linear-gradient(#000 0 calc(100% - 7px),transparent calc(100% - 7px)) ,
@@ -479,10 +481,10 @@ details .ans p{margin:0 0 .7em}
   font-size:18px; padding:6px 26px; border-radius:999px; box-shadow:0 3px 0 #7E1710}
 
 /* ―― オーシャン不動産：不動産会社の物件チラシ。白×青、丸ゴシック、物件表 ―― */
-.ad-ocean{background:#fff; border:1px solid #C9DCEC; border-radius:16px;
+.keisai-ocean{background:#fff; border:1px solid #C9DCEC; border-radius:16px;
   box-shadow:0 6px 18px rgba(0,78,134,.16);
   font-family:"M PLUS Rounded 1c","Hiragino Kaku Gothic ProN",sans-serif}
-.ad-ocean:hover{box-shadow:0 10px 24px rgba(0,78,134,.22)}
+.keisai-ocean:hover{box-shadow:0 10px 24px rgba(0,78,134,.22)}
 .oc-head{display:flex; align-items:center; gap:9px; padding:14px 16px 10px}
 .oc-mark{flex:0 0 auto; width:36px; height:36px; border-radius:50%; background:#0068B7;
   display:grid; place-items:center}
@@ -513,9 +515,9 @@ details .ans p{margin:0 0 .7em}
 .oc-cta .oc-arrow{font-size:12px}
 
 /* ―― ときわ時計店：時計店の店頭ポスター。黒茶×金、明朝、中央揃え・余白 ―― */
-.ad-banner.ad-tokiwa{text-align:center; background:#171310; border:1px solid #8A6D2F; border-radius:0; color:#EFE3C8;
+.keisai-card.keisai-tokiwa{text-align:center; background:#171310; border:1px solid #8A6D2F; border-radius:0; color:#EFE3C8;
   font-family:"Shippori Mincho","Hiragino Mincho ProN",serif}
-.ad-tokiwa:hover{color:#EFE3C8}
+.keisai-tokiwa:hover{color:#EFE3C8}
 .tk-head{display:block; padding:14px 16px 0}
 .tk-head .tk-en{display:block; font-size:11px; letter-spacing:.55em; text-indent:.55em; color:#C9A227}
 .tk-head .tk-shop{display:block; font-size:25px; font-weight:600; letter-spacing:.22em; text-indent:.22em; margin-top:5px}
@@ -735,7 +737,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
       <summary>産業・しごと</summary>
       <ul class="gnav-sub" data-cat="産業・しごと">
         <li><a href="#shops">みなと銀座商店街</a></li>
-        <li><a href="#ads">広告掲載</a></li>
+        <li><a href="#keisai">広告掲載</a></li>
       </ul>
     </details>
   </div>
@@ -881,10 +883,10 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
   </section>
 
   <!-- 広告 -->
-  <section aria-labelledby="adH">
-    <div class="sec-head"><h2 id="adH">広告</h2><a class="more" href="#ads">広告掲載について</a></div>
-    <div class="ad-grid">
-      <a class="ad-banner ad-real ad-uomachi" href="#shops">
+  <section aria-labelledby="keisaiTopH">
+    <div class="sec-head"><h2 id="keisaiTopH">広告</h2><a class="more" href="#keisai">広告掲載について</a></div>
+    <div class="keisai-grid">
+      <a class="keisai-card keisai-full keisai-uomachi" href="#shops">
         <span class="uo-noren"><span class="uo-shop">鮮魚　魚待</span><span class="uo-cat">鮮魚・氷</span></span>
         <span class="uo-photo">
           <img src="assets/asset-90c72226.svg" loading="eager" alt="鮮魚　魚待の陳列台。きらきら光る氷だけが敷き詰められ、魚はない。青いコンテナと発泡スチロールの箱が並んでいる。" />
@@ -899,7 +901,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
         <span class="uo-foot">みなと銀座商店街内　7:00–18:00／日曜定休</span>
         <span class="uo-cta">詳しくは店頭へ →</span>
       </a>
-      <a class="ad-banner ad-real ad-ocean" href="#shops">
+      <a class="keisai-card keisai-full keisai-ocean" href="#shops">
         <span class="oc-head">
           <span class="oc-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9c3-3 6-3 10 0s7 3 10 0"/><path d="M2 16c3-3 6-3 10 0s7 3 10 0"/></svg></span>
           <span class="oc-shop">オーシャン<br />不動産</span>
@@ -922,7 +924,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
         <span class="oc-foot"><span>みなと銀座商店街内</span><span>10:00–18:00／水曜定休</span></span>
         <span class="oc-cta">物件情報は店頭で<span class="oc-arrow" aria-hidden="true">▶</span></span>
       </a>
-      <a class="ad-banner ad-real ad-tokiwa" href="#shops">
+      <a class="keisai-card keisai-full keisai-tokiwa" href="#shops">
         <span class="tk-head">
           <span class="tk-en">TOKIWA</span>
           <span class="tk-shop">ときわ時計店</span>
@@ -945,8 +947,8 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
         <span class="tk-foot">みなと銀座商店街内　10:00–18:00／木曜定休</span>
         <span class="tk-cta">修理のご相談は店頭へ</span>
       </a>
-      <a class="ad-banner ad-blank" href="#shops" aria-label="丸波">
-        <span class="ad-shop">丸波</span>
+      <a class="keisai-card keisai-blank" href="#shops" aria-label="丸波">
+        <span class="keisai-name">丸波</span>
       </a>
     </div>
   </section>
@@ -2290,7 +2292,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
       <li><a href="#sitepolicy">サイトポリシー</a></li>
       <li><a href="#accessibility">ウェブアクセシビリティ方針</a></li>
       <li><a href="#links">リンク集</a></li>
-      <li><a href="#ads">広告掲載について</a></li>
+      <li><a href="#keisai">広告掲載について</a></li>
       <li>海の到着について（準備済み・非公開）</li>
     </ul>
   </section>
@@ -2312,9 +2314,9 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
     <p>関係団体のウェブサイトは、現在準備中です。</p>
   </section>
 
-  <section class="page view" id="ads" data-title="広告掲載について｜沖待市公式ホームページ" aria-labelledby="adsH">
-    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="#top">トップページ</a></li><li><a href="#shops">産業・しごと</a></li><li><a href="#ads" aria-current="page">広告掲載について</a></li></ol></nav>
-    <h2 id="adsH">広告掲載について</h2>
+  <section class="page view" id="keisai" data-title="広告掲載について｜沖待市公式ホームページ" aria-labelledby="keisaiH">
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="#top">トップページ</a></li><li><a href="#shops">産業・しごと</a></li><li><a href="#keisai" aria-current="page">広告掲載について</a></li></ol></nav>
+    <h2 id="keisaiH">広告掲載について</h2>
     <p class="page-meta"><span>更新日：2026年12月23日</span><span>ページ番号：8008　担当：産業振興課</span></p>
     <div class="prose">
       <p>このサイトへの広告掲載は、産業振興課（内線13）で受け付けています。掲載期間は1か月単位です。</p>
@@ -2359,7 +2361,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
     <p>電話：代表 内線10</p>
     <p>市役所から海までは106kmです（令和8年12月測定）。</p>
     <nav class="foot-links" aria-label="フッターメニュー">
-      <p><a href="#umi">海の受け入れ</a><span class="sep">|</span><a href="#bousai">防災・救急</a><span class="sep">|</span><a href="#shisetsu">市営施設</a><span class="sep">|</span><a href="#contact">組織一覧</a><span class="sep">|</span><a href="#contact">お問い合わせ</a><span class="sep">|</span><a href="#faq">よくある質問</a><span class="sep">|</span><a href="#newslist">お知らせ一覧</a><span class="sep">|</span><a href="#sitemap">サイトマップ</a><span class="sep">|</span><a href="#ads">広告掲載</a></p>
+      <p><a href="#umi">海の受け入れ</a><span class="sep">|</span><a href="#bousai">防災・救急</a><span class="sep">|</span><a href="#shisetsu">市営施設</a><span class="sep">|</span><a href="#contact">組織一覧</a><span class="sep">|</span><a href="#contact">お問い合わせ</a><span class="sep">|</span><a href="#faq">よくある質問</a><span class="sep">|</span><a href="#newslist">お知らせ一覧</a><span class="sep">|</span><a href="#sitemap">サイトマップ</a><span class="sep">|</span><a href="#keisai">広告掲載</a></p>
       <p><a href="#siteabout">このサイトについて</a><span class="sep">|</span><a href="#privacy">個人情報の取り扱い</a><span class="sep">|</span><a href="#sitepolicy">サイトポリシー</a><span class="sep">|</span><a href="#accessibility">ウェブアクセシビリティ方針</a></p>
     </nav>
   </div>
@@ -2501,7 +2503,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
     {t:"ウェブアクセシビリティ方針", c:"このサイトについて", h:"#accessibility", k:"アクセシビリティ 読み上げ"},
     {t:"サイトマップ", c:"このサイトについて", h:"#sitemap", k:"サイトマップ 一覧"},
     {t:"リンク集", c:"このサイトについて", h:"#links", k:"リンク 姉妹都市 漁協 商店会"},
-    {t:"広告掲載について", c:"産業・しごと", h:"#ads", k:"広告 掲載"}
+    {t:"広告掲載について", c:"産業・しごと", h:"#keisai", k:"広告 掲載"}
   ];
   var searchInput = document.getElementById("searchInput");
   var searchResults = document.getElementById("searchResults");
@@ -3050,7 +3052,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
   var navHighlight = {bousai:"bousai", kurashi:"kurashi", shisetsu:"shisetsu", shops:"sangyou",
                       festival:"kankou", access:"kankou", cityhall:"shisei",
                       contact:"shisei", newslist:"shisei",
-                      about:"shisei", history:"shisei", umi:"umi", todoke:"umi", touchaku:"umi", ads:"sangyou"};
+                      about:"shisei", history:"shisei", umi:"umi", todoke:"umi", touchaku:"umi", keisai:"sangyou"};
   var currentView = null;
   function showView(view){
     views.forEach(function(v){ v.classList.toggle("is-active", v === view); });
@@ -3074,6 +3076,7 @@ details.plain.news-detail .ans{text-align:left;padding:2px 18px 18px;line-height
   function route(initial){
     var id = "";
     try { id = decodeURIComponent((location.hash || "").slice(1)); } catch(e) { id = (location.hash || "").slice(1); }
+    if (id === "ads") id = "keisai"; /* 旧リンク互換 */
     var target = id ? document.getElementById(id) : null;
     if (target && target.tagName === "DETAILS") target.open = true;
     if (target && target.getAttribute && target.getAttribute("data-erapan")) {
